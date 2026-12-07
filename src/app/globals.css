@@ -312,7 +312,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .scroll-progress { position: fixed; z-index: 80; top: 0; left: 0; width: 100%; height: 2px; pointer-events: none; background: transparent; }
 .scroll-progress span { display: block; height: 100%; background: #a99a81; transition: width .08s linear; }
 .hero-stage-photo { background: #272a28; }
-.hero-photo-image { position: absolute; inset: 0; background-image: url('/images/hero-photo.webp'); background-position: center 48%; background-size: cover; transform: scale(1.025); animation: hero-photo-settle 1.5s cubic-bezier(.2,.7,.2,1) both; }
+.hero-photo-image { position: absolute; inset: 0; background-image: var(--hero-photo-image); background-position: center 48%; background-size: cover; transform: scale(1.025); animation: hero-photo-settle 1.5s cubic-bezier(.2,.7,.2,1) both; }
 .hero-photo-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,20,19,.52), transparent 75%), linear-gradient(0deg, rgba(18,20,19,.38), transparent 45%); pointer-events: none; }
 .hero-photo-caption { position: absolute; left: clamp(28px, 7vw, 100px); bottom: 36px; z-index: 2; display: flex; flex-direction: column; gap: 7px; color: #f5f4f0; text-shadow: 0 2px 18px rgba(0,0,0,.3); }
 .hero-photo-caption span, .hero-photo-caption small { font: 8px ui-monospace, monospace; letter-spacing: .18em; color: rgba(245,244,240,.72); }
@@ -356,7 +356,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: url("/images/hero-lines.png") center 51% / cover no-repeat;
+  background: var(--hero-lineart-image) center 51% / cover no-repeat;
   opacity: .76;
   mix-blend-mode: screen;
   pointer-events: none;

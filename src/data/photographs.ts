@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/paths";
+
 export type Photograph = {
   title: string;
   location: string;
@@ -82,5 +84,5 @@ export const photographs: Photograph[] = photoAssets.map(([file, title, alt]) =>
   category: "",
   alt,
   orientation: portraitFiles.has(file) ? "portrait" : "landscape",
-  src: `/images/photography/${file.replace(/\.(jpe?g)$/i, ".webp")}`,
+  src: withBasePath(`/images/photography/${file.replace(/\.(jpe?g)$/i, ".webp")}`),
 }));

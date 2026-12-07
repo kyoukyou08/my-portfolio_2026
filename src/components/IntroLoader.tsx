@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { withBasePath } from "@/lib/paths";
 
 type LoaderPhase = "idle" | "drawing" | "focus" | "flash" | "done";
 
-const imageSources = ["/images/hero-photo.webp", "/images/hero-lines.png"];
+const imageSources = [
+  withBasePath("/images/hero-photo.webp"),
+  withBasePath("/images/hero-lines.png"),
+];
 
 function preloadImage(src: string) {
   return new Promise<boolean>((resolve) => {

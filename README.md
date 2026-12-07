@@ -49,8 +49,22 @@ npm run lint
 npm run build
 ```
 
-## GitHub / Vercel
+## GitHub Pages
 
-GitHubにpushし、VercelでリポジトリをImportすればデプロイできます。独自ドメインなしでもVercelのURLで閲覧可能です。
+GitHub Pages用の静的サイトとしてビルドできます。`main` ブランチへのpushで `.github/workflows/deploy.yml` が実行され、GitHub Pagesへ自動デプロイします。
+
+1. GitHubのリポジトリで **Settings → Pages** を開きます。
+2. **Build and deployment → Source** を **GitHub Actions** に設定します。
+3. `main` ブランチへpushするか、**Actions → Deploy portfolio to GitHub Pages → Run workflow** を実行します。
+
+公開URL: https://kyoukyou08.github.io/my-portfolio.app_2026/
+
+ローカルでGitHub Pages向けの出力を確認する場合:
+
+```bash
+GITHUB_PAGES=true npm run build
+```
+
+静的ファイルは `out/` に生成されます。GitHub Pagesではサーバーサイド処理は実行できないため、問い合わせフォームはメールアプリを開く方式です。
 
 ※ プロフィール、プロジェクト、写真、連絡先は公開前に必ず自分の情報へ変更してください。
