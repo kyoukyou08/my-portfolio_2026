@@ -1,7 +1,7 @@
 type SocialPlatform = "github" | "instagram" | "x";
 
 const socialLinks: { label: string; href: string; platform: SocialPlatform }[] = [
-  { label: "GitHub", href: "https://github.com/", platform: "github" },
+  { label: "GitHub", href: "https://github.com/kyoukyou08", platform: "github" },
   { label: "Instagram", href: "https://www.instagram.com/", platform: "instagram" },
   { label: "X", href: "https://x.com/", platform: "x" },
 ];

@@ -40,8 +40,10 @@ GITHUB_PAGES=true npm run build
 ## 主なディレクトリ
 
 - `src/app/` — ページとレイアウト
+- `src/app/photography/[slug]/` — 写真詳細ページ
+- `src/app/projects/portfolio/` — ポートフォリオの制作記録
 - `src/components/` — UIコンポーネント
-- `src/data/` — プロジェクト、写真、スキルのデータ
+- `src/data/` — プロジェクト、写真・撮影情報、スキルのデータ
 - `public/images/` — ヒーロー画像と写真
 - `.github/workflows/deploy.yml` — ビルド、デプロイ、Slack通知
 - [`articles/portfolio-architecture.md`](./articles/portfolio-architecture.md) — ポートフォリオの構成

@@ -5,21 +5,18 @@ export type Project = {
   summary: string;
   stack: string[];
   href?: string;
+  image?: string;
 };
 
 export const projects: Project[] = [
+
   {
-    name: "Infrastructure",
-    period: "2026 — PRESENT",
-    role: "INFRASTRUCTURE ENGINEER",
-    summary: "",
-    stack: ["AWS", "Linux", "Networking"],
-  },
-  {
-    name: "Development",
+    name: "ポートフォリオ作成",
     period: "2026",
-    role: "PERSONAL PROJECT",
-    summary: "",
-    stack: ["TypeScript", "Next.js", "GitHub"],
+    role: "個人開発",
+    summary: "ポートフォリオの作成と技術構成",
+    stack: ["Next.js", "React", "TypeScript", "GitHub Actions", "GitHub Pages"],
+    href: "/projects/portfolio/",
+    image: "/images/portfolio-cover.png",
   },
 ];

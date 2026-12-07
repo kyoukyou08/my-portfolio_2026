@@ -13,30 +13,30 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "SYSTEMS",
+    title: "インフラ・ネットワーク",
     items: [
-      { name: "AWS", shortName: "AWS", category: "CLOUD", color: "#e1a56f", description: "AWSのサービスを組み合わせ、クラウド上のインフラを構築・運用します。" },
-      { name: "Linux", shortName: "LINUX", category: "SYSTEM", color: "#a9bc9c", description: "コマンド操作やサービス管理、ログ確認など、サーバー運用の基礎となるOSです。" },
-      { name: "Windows Server", shortName: "WIN", category: "SYSTEM", color: "#8eb9c4", description: "Windows Serverの役割やユーザー管理を含む、サーバー運用の技術です。" },
-      { name: "Virtualization", shortName: "VM", category: "SYSTEM", color: "#c5a5cc", description: "仮想マシンを使って、複数のサーバー環境を構成・検証します。" },
+      { name: "AWS", shortName: "AWS", category: "INFRA", color: "#e1a56f", description: "クラウド基盤の設計・構築に活用するサービス群です。" },
+      { name: "Networking", shortName: "NETWORK", category: "NETWORK", color: "#96b6a8", description: "ネットワークの構成や通信の仕組みに関する技術です。" },
     ],
   },
   {
-    title: "NETWORK",
+    title: "開発",
     items: [
-      { name: "TCP/IP", shortName: "TCP/IP", category: "NETWORK", color: "#d3b86e", description: "ネットワーク上の通信を支えるプロトコル群と、その仕組みです。" },
-      { name: "DNS", shortName: "DNS", category: "NETWORK", color: "#96b6a8", description: "ドメイン名とIPアドレスを結び付ける名前解決の仕組みです。" },
-      { name: "HTTP / HTTPS", shortName: "HTTP", category: "NETWORK", color: "#dc9385", description: "Webブラウザーとサーバーの間で情報をやり取りする通信方式です。" },
-      { name: "Routing & Switching", shortName: "ROUTE", category: "NETWORK", color: "#a9a7d0", description: "ネットワーク機器を通じて、通信経路やLAN内の転送を設計します。" },
+      { name: "Next.js", shortName: "NEXT", category: "DEVELOPMENT", color: "#84a8cf", description: "Reactを基盤にしたWebアプリケーションフレームワークです。" },
+      { name: "React", shortName: "REACT", category: "DEVELOPMENT", color: "#7bb5c7", description: "コンポーネントを組み合わせてユーザーインターフェースを構築します。" },
+      { name: "TypeScript", shortName: "TS", category: "DEVELOPMENT", color: "#84a8cf", description: "型を活用してJavaScriptアプリケーションを開発します。" },
+      { name: "Python", shortName: "PY", category: "DEVELOPMENT", color: "#d4bd78", description: "アプリケーションやスクリプトの開発に活用します。" },
+      { name: "Java", shortName: "JAVA", category: "DEVELOPMENT", color: "#d28d78", description: "アプリケーション開発で使用するプログラミング言語です。" },
+      { name: "SQL", shortName: "SQL", category: "DEVELOPMENT", color: "#a9a7d0", description: "データベースのデータを操作するための言語です。" },
+      { name: "Git", shortName: "GIT", category: "DEVELOPMENT", color: "#d28d78", description: "ソースコードの変更履歴を管理します。" },
     ],
   },
   {
-    title: "DEVELOPMENT",
+    title: "デザイン・写真",
     items: [
-      { name: "TypeScript", shortName: "TS", category: "DEVELOPMENT", color: "#84a8cf", description: "型を活用し、JavaScriptのアプリケーションを安全に開発します。" },
-      { name: "Python", shortName: "PY", category: "DEVELOPMENT", color: "#d4bd78", description: "小さなツールやスクリプトを作り、作業の自動化に活用します。" },
-      { name: "Git / GitHub", shortName: "GIT", category: "DEVELOPMENT", color: "#d28d78", description: "変更履歴を管理し、ブランチやレビューを使って開発を進めます。" },
-      { name: "VS Code", shortName: "CODE", category: "DEVELOPMENT", color: "#7bb5c7", description: "拡張機能や開発ツールを組み合わせる、日々のコード編集環境です。" },
+      { name: "Figma", shortName: "FIGMA", category: "DESIGN", color: "#dc9385", description: "画面やデザインの作成・共有に使用します。" },
+      { name: "Lightroom", shortName: "LR", category: "PHOTOGRAPHY", color: "#a9a7d0", description: "写真の整理や現像に使用します。" },
+      { name: "Photoshop", shortName: "PS", category: "PHOTOGRAPHY", color: "#8eb9c4", description: "写真や画像の編集に使用します。" },
     ],
   },
 ];

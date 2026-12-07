@@ -23,7 +23,7 @@ export default function PhotoRail({ photos, label, className = "", priorityCount
     <div className={`photo-rail ${className}`} role="group" aria-label={label}>
       {shuffledPhotos.map((photo, index) => (
         <PhotoCard
-          key={photo.src ?? `${photo.title}-${index}`}
+          key={photo.src ?? `${photo.slug}-${index}`}
           photo={photo}
           index={index}
           priority={index < priorityCount}

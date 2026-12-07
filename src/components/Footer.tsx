@@ -6,18 +6,17 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-top">
         <div className="footer-social">
-          <p className="footer-kicker">ELSEWHERE</p>
           <SocialLinks className="footer-social-links" />
         </div>
         <div className="footer-profile">
-          <p className="footer-kicker">PROFILE</p>
-          <h2>Infrastructure Engineer / Photographer</h2>
-          <p>Based in Japan. 技術と写真を軸に活動しています。</p>
+          <p className="footer-kicker">プロフィール</p>
+          <h2>エンジニア / フォトグラファー</h2>
+          <p>ITと写真をしています。( ・∇・)</p>
         </div>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} KYOSUKETAZAWA</span>
-        <Link href="/">BACK TO TOP ↑</Link>
+        <Link href="/">ページの先頭へ ↑</Link>
       </div>
     </footer>
   );

@@ -54,9 +54,9 @@ export default function HomePage() {
       .map((item) => item.photoIndex),
   );
   const tabs = [
-    { id: "all", label: "ALL", count: feed.length },
-    { id: "photos", label: "PHOTOGRAPHY", count: photographs.length },
-    { id: "engineering", label: "ENGINEERING", count: projects.length },
+    { id: "all", label: "すべて", count: feed.length },
+    { id: "photos", label: "写真", count: photographs.length },
+    { id: "engineering", label: "制作物", count: projects.length },
   ] as const;
   const filteredFeed = feed.filter((item) => (
     activeFilter === "all"
@@ -93,10 +93,10 @@ export default function HomePage() {
     <section className="home-feed section-wrap">
       <header className="home-feed-heading">
         <div>
-          <p className="eyebrow">ENGINEERING / PHOTOGRAPHY</p>
+          <p className="eyebrow">仕事と写真</p>
           <h1>つくること、見ること。</h1>
         </div>
-        <span>{String(filteredFeed.length).padStart(2, "0")} SELECTED WORKS</span>
+        <span>{filteredFeed.length}件の作品</span>
       </header>
       <div className="home-filter-tabs" role="tablist" aria-label="作品カテゴリ">
         {tabs.map((tab, index) => {
@@ -146,7 +146,7 @@ export default function HomePage() {
           const photo = photographs[item.photoIndex];
           return (
             <PhotoCard
-              key={photo.src ?? `${photo.title}-${item.photoIndex}`}
+              key={photo.src ?? photo.slug}
               photo={photo}
               index={item.photoIndex}
               priority={priorityPhotoIndices.has(item.photoIndex)}

@@ -1,13 +1,27 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import { withBasePath } from "@/lib/paths";
 
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const card = (
     <article className="project-card">
-      <div className={`project-card-cover project-card-cover-${index % 3}`} aria-hidden="true">
+      <div className={`project-card-cover project-card-cover-${index % 3}${project.image ? " project-card-cover-image" : ""}`} aria-hidden="true">
+        {project.image && (
+          <Image
+            src={withBasePath(project.image)}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 100vw, 50vw"
+          />
+        )}
         <span className="project-card-index">PROJECT / {String(index + 1).padStart(2, "0")}</span>
-        <span className="project-card-tech">{project.stack[0] ?? "BUILD"}</span>
-        <span className="project-card-orbit" />
+        {!project.image && (
+          <>
+            <span className="project-card-tech">{project.stack[0] ?? "BUILD"}</span>
+            <span className="project-card-orbit" />
+          </>
+        )}
       </div>
       <div className="project-card-content">
         <div className="project-card-meta"><span>{project.role}</span><span>{project.period}</span></div>
@@ -20,7 +34,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   );
 
   return project.href ? (
-    <Link className="project-card-link" href={project.href} aria-label={`View ${project.name}`}>
+    <Link className="project-card-link" href={project.href} aria-label={`${project.name}の制作記録を見る`}>
       {card}
     </Link>
   ) : card;

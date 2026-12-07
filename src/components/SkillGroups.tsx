@@ -1,14 +1,17 @@
 import { skillGroups } from "@/data/skills";
 
-export default function SkillGroups() {
+type Props = {
+  className?: string;
+};
+
+export default function SkillGroups({ className }: Props) {
   return (
-    <div className="skills-grid">
-      {skillGroups.map((group) => (
-        <div className="skill-card" key={group.title}>
-          <p className="eyebrow">{group.title}</p>
-          <div className="tag-list">
-            {group.items.map((skill) => <span key={skill.name}>{skill.name}</span>)}
-          </div>
+    <div className={`skill-tag-groups ${className ?? ""}`.trim()}>
+      {skillGroups.map((group, index) => (
+        <div className={`skill-tag-group skill-tag-group-${index + 1}`} key={group.title}>
+          {group.items.map((skill) => (
+            <span className="skill-tag" key={skill.name}>{skill.name}</span>
+          ))}
         </div>
       ))}
     </div>

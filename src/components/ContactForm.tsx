@@ -35,7 +35,7 @@ export default function ContactForm({ recipientEmail }: { recipientEmail: string
       <div className="contact-form-footer">
         <p>送信ボタンを押すとメールアプリが開きます。</p>
         <button className="contact-submit" type="submit">
-          OPEN EMAIL <span aria-hidden="true">↗</span>
+          送信
         </button>
       </div>
     </form>

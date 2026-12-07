@@ -6,10 +6,12 @@ import PhotoRail from "@/components/PhotoRail";
 export default function PhotographyPage() {
   return (
     <div className="page-shell section-wrap">
-      <SectionHeading eyebrow="02 / OBSERVATIONS" title="Photo fragments" description="街の気配、旅先の光、ふと目に留まったもの。日々の視点を、ひとつずつ並べています。" />
-      <Reveal className="gallery-intro"><p>SELECTED FRAMES</p><span>{String(photographs.length).padStart(2, "0")} PHOTOGRAPHS</span></Reveal>
-      <PhotoRail photos={photographs} label="Photography gallery" className="photo-mosaic-gallery" priorityCount={4} />
-      <p className="gallery-note">写真を追加するには `src/data/photographs.ts` を編集してください。</p>
+      <SectionHeading title="Photography" description="動物、山、風景、スナップ" />
+      <Reveal className="gallery-intro">
+        <p>写真一覧</p>
+        <span>{photographs.length}枚の写真</span>
+      </Reveal>
+      <PhotoRail photos={photographs} label="写真一覧" className="photo-mosaic-gallery" priorityCount={4} />
     </div>
   );
 }
