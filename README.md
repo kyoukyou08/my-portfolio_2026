@@ -1,70 +1,47 @@
-# Personal Portfolio Starter — Editorial Edition
+# Kyosuke Tazawa — Portfolio
 
-Next.js App Router / React / TypeScript / Tailwind CSS で構築した、エンジニアとフォトグラファーのポートフォリオです。
+エンジニア／フォトグラファーとしての制作物とプロフィールをまとめた、Next.js製のポートフォリオです。
 
-## 起動方法
+**公開サイト:** https://kyoukyou08.github.io/my-portfolio.app_2026/
+
+## 技術スタック
+
+| 領域 | 技術 |
+| --- | --- |
+| UI | Next.js 15 App Router、React 19、TypeScript 5 |
+| Styling | Tailwind CSS 3、CSS、PostCSS、Autoprefixer |
+| Hosting | GitHub Pages（静的書き出し） |
+| CI/CD | GitHub Actions |
+| 通知 | Slack Incoming Webhook（任意） |
+
+## アーキテクチャとデプロイ
+
+![Portfolio architecture](./articles/assets/portfolio-architecture.png)
+
+`main` への push を契機に GitHub Actions が依存関係を復元し、Next.jsを静的書き出しします。生成物 `out/` を GitHub Pages にデプロイし、設定されている場合は Slack にビルド・デプロイ結果を通知します。
+
+初回は **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定してください。Slack通知を有効にする場合は、Slack Incoming Webhook URLを **Settings → Secrets and variables → Actions** の `SLACK_WEBHOOK_URL` に登録します。URLはリポジトリへコミットしません。
+
+このサイトは静的配信のため、アプリケーションサーバーやデータベースを持ちません。問い合わせフォームは訪問者のメールアプリを開く方式です。
+
+## ローカル開発
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-ブラウザで http://localhost:3000 を開きます。
-
-## 写真を自分の作品に差し替える
-
-1. Nikon Z5IIなどで撮影した写真を `public/images/` に配置します。
-2. TOPのヒーロー画像は `public/images/hero.jpg` という名前にします（横長画像推奨）。
-3. `src/data/photographs.ts` の `src` に `/images/ファイル名.jpg` を設定します。
-4. `alt`、タイトル、撮影地、年も実際の作品情報に編集してください。
-
-画像をまだ配置していなくても、TOPはグラデーション背景で表示されます。
-
-## 主なカスタマイズ箇所
-
-- `src/app/page.tsx`: TOPページ、キービジュアル、各セクション
-- `src/app/engineering/page.tsx`: 技術・経験・プロジェクト
-- `src/app/photography/page.tsx`: 写真ギャラリー
-- `src/data/projects.ts`: プロジェクト名、概要、技術スタック
-- `src/data/photographs.ts`: 写真情報と画像パス
-- `src/app/layout.tsx`: サイトタイトル・説明
-- `src/app/globals.css`: 色、余白、アニメーション、レスポンシブ調整
-- `src/components/ArchitectureDiagram.tsx`: インフラ構成図（SVG）
-
-## 実装しているUI/UX
-
-- Next.js App Router + `next/link` によるクライアント側ページ遷移（完全SPAではなく、SSR等も併用するハイブリッド構成）
-- 初回セッションのイントロローダー
-- ページ遷移時のフェードイン
-- IntersectionObserverによるスクロール連動のセクション表示
-- スクロール進捗インジケーター
-- SVGで描画したインフラ構成図とデータフローアニメーション
-- モバイル対応、prefers-reduced-motionへの配慮
-
-## ビルド確認
-
-```bash
-npm run typecheck
-npm run lint
-npm run build
-```
-
-## GitHub Pages
-
-GitHub Pages用の静的サイトとしてビルドできます。`main` ブランチへのpushで `.github/workflows/deploy.yml` が実行され、GitHub Pagesへ自動デプロイします。
-
-1. GitHubのリポジトリで **Settings → Pages** を開きます。
-2. **Build and deployment → Source** を **GitHub Actions** に設定します。
-3. `main` ブランチへpushするか、**Actions → Deploy portfolio to GitHub Pages → Run workflow** を実行します。
-
-公開URL: https://kyoukyou08.github.io/my-portfolio.app_2026/
-
-ローカルでGitHub Pages向けの出力を確認する場合:
+GitHub Pages向けの静的出力を確認する場合:
 
 ```bash
 GITHUB_PAGES=true npm run build
 ```
 
-静的ファイルは `out/` に生成されます。GitHub Pagesではサーバーサイド処理は実行できないため、問い合わせフォームはメールアプリを開く方式です。
+## 主なディレクトリ
 
-※ プロフィール、プロジェクト、写真、連絡先は公開前に必ず自分の情報へ変更してください。
+- `src/app/` — ページとレイアウト
+- `src/components/` — UIコンポーネント
+- `src/data/` — プロジェクト、写真、スキルのデータ
+- `public/images/` — ヒーロー画像と写真
+- `.github/workflows/deploy.yml` — ビルド、デプロイ、Slack通知
+- [`articles/portfolio-architecture.md`](./articles/portfolio-architecture.md) — ポートフォリオの構成
