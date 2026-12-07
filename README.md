@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Portfolio Starter — Editorial Edition
 
-## Getting Started
+Next.js App Router / React / TypeScript / Tailwind CSS で構築した、エンジニアとフォトグラファーのポートフォリオです。
 
-First, run the development server:
+## 起動方法
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで http://localhost:3000 を開きます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 写真を自分の作品に差し替える
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Nikon Z5IIなどで撮影した写真を `public/images/` に配置します。
+2. TOPのヒーロー画像は `public/images/hero.jpg` という名前にします（横長画像推奨）。
+3. `src/data/photographs.ts` の `src` に `/images/ファイル名.jpg` を設定します。
+4. `alt`、タイトル、撮影地、年も実際の作品情報に編集してください。
 
-## Learn More
+画像をまだ配置していなくても、TOPはグラデーション背景で表示されます。
 
-To learn more about Next.js, take a look at the following resources:
+## 主なカスタマイズ箇所
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app/page.tsx`: TOPページ、キービジュアル、各セクション
+- `src/app/engineering/page.tsx`: 技術・経験・プロジェクト
+- `src/app/photography/page.tsx`: 写真ギャラリー
+- `src/data/projects.ts`: プロジェクト名、概要、技術スタック
+- `src/data/photographs.ts`: 写真情報と画像パス
+- `src/app/layout.tsx`: サイトタイトル・説明
+- `src/app/globals.css`: 色、余白、アニメーション、レスポンシブ調整
+- `src/components/ArchitectureDiagram.tsx`: インフラ構成図（SVG）
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 実装しているUI/UX
 
-## Deploy on Vercel
+- Next.js App Router + `next/link` によるクライアント側ページ遷移（完全SPAではなく、SSR等も併用するハイブリッド構成）
+- 初回セッションのイントロローダー
+- ページ遷移時のフェードイン
+- IntersectionObserverによるスクロール連動のセクション表示
+- スクロール進捗インジケーター
+- SVGで描画したインフラ構成図とデータフローアニメーション
+- モバイル対応、prefers-reduced-motionへの配慮
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ビルド確認
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+## GitHub / Vercel
+
+GitHubにpushし、VercelでリポジトリをImportすればデプロイできます。独自ドメインなしでもVercelのURLで閲覧可能です。
+
+※ プロフィール、プロジェクト、写真、連絡先は公開前に必ず自分の情報へ変更してください。

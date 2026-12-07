@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Add image hostnames here if you later use remote images.
 };
 
 export default nextConfig;
