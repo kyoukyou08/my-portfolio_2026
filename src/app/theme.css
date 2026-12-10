@@ -1,0 +1,554 @@
+/*
+ * テーマ「Index」— Words of Type 寄りの見た目。
+ * globals.css の後に読み込み、色・書体・枠を上書きする。
+ * 方針: 明るいグレーの紙、黒い 1px の枠と角丸、欧文は Space Grotesk、キャプションは等幅。
+ *       アクセントはコーラル赤（現在地・ラベル・ホバー）。
+ */
+
+:root {
+  --paper: #fafafa;
+  --ink: #111;
+  --muted: #6b6b6b;
+  --line: #111;
+  --hair: rgba(17, 17, 17, .14);
+  --r: 6px;
+  --font: var(--font-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --mono: var(--font-mono), ui-monospace, "Hiragino Sans", monospace;
+}
+
+body { background: var(--paper); color: var(--ink); font-family: var(--font); letter-spacing: .01em; }
+::selection { background: rgba(236, 82, 75, .25); }
+.eyebrow, .hero-kicker { color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .04em; }
+
+/* ---------- 共通: 枠付きのボタン ---------- */
+.ui-box,
+.home-filter-tab,
+.photo-detail-back,
+.story-back,
+.story-repository,
+.story-more,
+.photo-map-back,
+.photo-map-switch,
+.lab-button,
+.lab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.home-filter-tab:hover,
+.photo-detail-back:hover,
+.story-back:hover,
+.story-repository:hover,
+.story-more:hover,
+.photo-map-back:hover,
+.photo-map-switch:hover,
+.lab-button:hover,
+.lab-chip:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); gap: 8px; }
+.photo-detail-back span { font-size: 13px; }
+
+/* ---------- ヘッダー ---------- */
+.site-header { background: var(--paper); backdrop-filter: none; border-bottom: 1px solid var(--ink); }
+.header-inner { min-height: 0; padding: 14px 0; gap: 8px; justify-content: flex-start; }
+.wordmark { align-self: auto; padding: 6px 12px; border: 1px solid var(--ink); border-radius: var(--r); font-size: 18px; font-weight: 400; letter-spacing: .02em; transition: background .15s, color .15s; }
+.wordmark:hover { background: var(--ink); color: var(--paper); }
+.wordmark[aria-current="page"]::after { display: none; }
+.desktop-nav { align-self: auto; gap: 8px; margin: 0 0 0 auto; }
+.desktop-nav a { padding: 8px 12px; border: 1px solid var(--ink); border-radius: var(--r); color: var(--ink); font-size: 14px; font-weight: 400; letter-spacing: .02em; transition: background .15s, color .15s, border-color .15s; }
+.desktop-nav a:hover { background: var(--ink); color: var(--paper); }
+.desktop-nav a[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
+.desktop-nav a[aria-current="page"]:hover { background: var(--accent); color: #fff; }
+.desktop-nav a[aria-current="page"]::after { display: none; }
+
+/* ---------- ページ見出し ---------- */
+.page-shell { padding-top: clamp(48px, 6vw, 88px); }
+.section-heading { padding-bottom: clamp(28px, 4vw, 48px); border-bottom: 1px solid var(--ink); }
+.section-heading h1 { margin: 12px 0 16px; font-size: clamp(44px, 7vw, 96px); font-weight: 400; letter-spacing: -.03em; line-height: 1; }
+.section-description { margin: 0; color: var(--muted); font-size: 14px; }
+.subsection { padding-top: clamp(56px, 7vw, 96px); }
+.subsection-title { margin: 0 0 20px; font-size: clamp(24px, 3vw, 36px); font-weight: 400; letter-spacing: -.02em; }
+.tag-list span { padding: 4px 8px; border: 1px solid var(--ink); border-radius: var(--r); color: var(--ink); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
+
+/* ---------- カード（写真・制作物）共通の題とキャプション ---------- */
+.card-title { overflow: hidden; margin: 0 0 8px; font-size: 14px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.card-caption { overflow: hidden; margin: 8px 0 0; padding-top: 7px; border-top: 1px solid var(--ink); color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+.card-caption span { color: var(--accent); }
+
+/* 写真カード */
+.photo-card,
+.home-work-grid .photo-card,
+.photo-rail .photo-card {
+  aspect-ratio: auto;
+  margin: 0 0 12px;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--paper);
+  transition: border-color .15s ease;
+}
+.photo-card.photo-portrait, .photo-card.photo-landscape { aspect-ratio: auto; }
+.photo-card:hover, .photo-rail .photo-card:hover { border-color: var(--accent); transform: none; }
+.photo-card:hover .card-title { color: var(--accent); }
+.photo-card-link { position: static; display: block; }
+.photo-card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.home-work-grid .photo-frame,
+.photo-rail .photo-frame,
+.photo-frame { position: relative; inset: auto; width: 100%; height: auto; overflow: hidden; background: #ececea; }
+.photo-portrait .photo-frame { aspect-ratio: 1 / 1.41421356; }
+.photo-landscape .photo-frame { aspect-ratio: 1.41421356 / 1; }
+.photo-card:hover .photo-frame img { transform: none; }
+
+/* トップの制作物カード（縦位置の写真カードと同じ形） */
+.home-work-grid > .project-card-link { display: block; margin: 0 0 12px; }
+.home-work-grid .project-tile {
+  display: block;
+  height: auto;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--paper);
+  box-shadow: none;
+  transition: border-color .15s ease;
+}
+.home-work-grid .project-tile .project-card-cover { display: block; flex: none; height: auto; aspect-ratio: 1 / 1.41421356; padding: 0; background: #ececea; }
+.home-work-grid .project-tile .project-card-cover::before { display: none; }
+.home-work-grid .project-tile .project-card-tech { position: absolute; left: 12px; bottom: 10px; color: #fff; font-size: clamp(28px, 3.4vw, 48px); }
+.home-work-grid .project-card-link:hover .project-tile { border-color: var(--accent); transform: none; box-shadow: none; }
+.home-work-grid .project-card-link:hover .card-title { color: var(--accent); }
+
+/* Engineering 一覧の制作物カード */
+.project-card-grid { gap: 16px; }
+.project-card-grid .project-card { height: 100%; padding: 14px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--paper); box-shadow: none; transition: border-color .15s ease; }
+.project-card-link:hover .project-card { transform: none; box-shadow: none; }
+.project-card-grid .project-card-link:hover .project-card { border-color: var(--accent); }
+.project-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.project-card-head h3 { margin: 0; font-size: 20px; font-weight: 400; letter-spacing: 0; }
+.project-card-grid .project-card-index { position: static; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
+.project-card-grid .project-card-cover { height: auto; aspect-ratio: 16 / 10; padding: 0; background: #ececea; }
+.project-card-grid .project-card-cover-image::before { display: none; }
+.project-card-grid .project-card-content { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid var(--ink); }
+.project-card-grid .project-card-meta { justify-content: flex-start; gap: 14px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
+.project-card-grid .project-card-content > p { min-height: 0; margin: 10px 0 14px; color: var(--ink); font-size: 14px; line-height: 1.8; }
+.project-card-more { display: block; margin-top: 14px; font-size: 13px; }
+.project-card-link:hover .project-card-more { color: var(--accent); }
+
+/* ---------- トップ: ヒーロー ---------- */
+.home-feed { padding-top: 16px; }
+.home-hero { padding: 14px 16px 16px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--paper); }
+.home-hero-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.home-hero-head h1 { margin: 0; font-size: clamp(34px, 5.6vw, 80px); font-weight: 400; letter-spacing: -.03em; line-height: 1; }
+.home-hero-head p { margin: 0; color: var(--muted); font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+.home-hero-stage { position: relative; height: clamp(300px, 56vh, 600px); margin-top: 14px; }
+.contour-bare { position: relative; height: 100%; }
+.lab-canvas.contour-bare-canvas { width: 100%; height: 100%; min-height: 0; touch-action: pan-y; }
+.contour-bare-readout, .home-hero-hint { position: absolute; bottom: 6px; margin: 0; color: var(--muted); font-family: var(--mono); font-size: 10px; pointer-events: none; font-variant-numeric: tabular-nums; white-space: pre; }
+.contour-bare-readout { right: 0; }
+.home-hero-hint { left: 0; }
+.home-hero-caption { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 12px; line-height: 1.8; }
+.home-hero-caption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- トップ: 一覧 ---------- */
+.home-feed-heading { align-items: baseline; margin: 44px 0 12px; padding: 0; border: 0; }
+.home-feed-heading h2 { margin: 0; font-size: 22px; font-weight: 400; letter-spacing: 0; }
+.home-feed-heading > span { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.home-filter-tabs { gap: 8px; margin: 0 0 16px; border: 0; }
+.home-filter-tab::after { display: none; }
+.home-filter-tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.home-filter-count { color: var(--accent); font-family: var(--mono); font-size: 10px; }
+
+/* ---------- Photography ---------- */
+.gallery-intro { align-items: baseline; margin: 40px 0 12px; color: var(--ink); font-size: 22px; }
+.gallery-intro span { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.photo-mosaic-gallery { margin-top: 0; }
+.photo-map { padding: 36px 0 0; border-bottom: 0; }
+.photo-map-heading h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 400; letter-spacing: -.02em; }
+.photo-map-layout { gap: 12px; }
+.photo-map-stage { padding: 12px; border: 1px solid var(--ink); border-radius: var(--r); }
+.photo-map-panel { top: 96px; padding: 14px; border: 1px solid var(--ink); border-radius: var(--r); }
+.photo-map-panel h3 { font-size: 22px; font-weight: 400; letter-spacing: 0; }
+.photo-map-panel-meta, .photo-map-readout, .photo-map-list-index, .photo-map-list-count { font-family: var(--mono); }
+.photo-map-list { border-top: 1px solid var(--ink); }
+.photo-map-list button { border-bottom: 1px solid var(--hair); }
+.photo-map-list-name { font-weight: 400; }
+.photo-map-readout { border-top: 1px solid var(--ink); letter-spacing: 0; }
+.photo-map-grid line { stroke: var(--hair); }
+.photo-map-zoom { border: 1px solid var(--ink); border-radius: var(--r); overflow: hidden; background: var(--paper); }
+.photo-map-zoom button { border-bottom: 1px solid var(--ink); }
+.photo-map-thumbs a { border-radius: 2px; }
+
+/* ---------- 写真の詳細 ---------- */
+.photo-detail-image { border: 1px solid var(--ink); border-radius: var(--r); background: var(--paper); }
+.photo-detail-image img { padding: 10px; }
+.photo-detail-meta { border: 1px solid var(--ink); border-radius: var(--r); padding: 0 14px; }
+.photo-detail-meta > div { border-bottom: 1px solid var(--hair); }
+.photo-detail-meta > div:last-child { border-bottom: 0; }
+.photo-detail-meta dt { font-family: var(--mono); font-size: 10px; }
+.photo-detail-meta dd { font-size: 13px; }
+.photo-detail-comment p { color: var(--muted); font-size: 13px; }
+
+/* ---------- About ---------- */
+.about-copy > p:not(.eyebrow) { color: var(--ink); font-size: 14px; }
+.profile-facts { padding: 0 14px; border: 1px solid var(--ink); border-radius: var(--r); }
+.profile-facts > div { border-bottom: 1px solid var(--hair); }
+.profile-facts > div:last-child { border-bottom: 0; }
+.profile-facts > div > span { font-family: var(--mono); font-size: 11px; }
+.profile-facts strong { font-size: 13px; font-weight: 400; }
+.timeline { display: grid; gap: 12px; border-top: 0; }
+.timeline-item { padding: 16px; border: 1px solid var(--ink); border-radius: var(--r); }
+.timeline-item > span { font-family: var(--mono); font-size: 11px; letter-spacing: 0; }
+.timeline-item h3 { font-weight: 400; font-size: 18px; }
+.timeline-item p { font-size: 13px; }
+.career-links a { text-decoration: none; }
+.career-links a::after { content: " ↗"; }
+
+/* SNS アイコン（四角い枠のボタン） */
+.social-icon-link,
+.social-icon-link[href^="http"],
+.site-footer .social-icon-link,
+.site-footer .social-icon-link[href^="http"] { width: 38px; height: 38px; border: 1px solid var(--ink); border-radius: var(--r); color: var(--ink); background: transparent; }
+.social-icon-link:hover,
+.social-icon-link[href^="http"]:hover,
+.site-footer .social-icon-link:hover,
+.site-footer .social-icon-link[href^="http"]:hover { transform: none; border-color: var(--accent); background: var(--accent); color: #fff; }
+
+/* ---------- 記事（制作記録・使用機材） ---------- */
+.story-heading h1 { font-weight: 400; letter-spacing: -.03em; }
+.story-heading > .eyebrow { font-size: 11px; }
+.story-tags span { padding: 4px 8px; border: 1px solid var(--ink); border-radius: var(--r); color: var(--ink); font-family: var(--mono); font-size: 10px; }
+.story-cover { border: 1px solid var(--ink); border-radius: var(--r); }
+.story-body p { color: var(--ink); }
+.story-chapter { font-family: var(--mono); font-size: 11px !important; }
+.story-body h2 { font-weight: 400; letter-spacing: -.02em; }
+.story-footer { border-top: 1px solid var(--ink); }
+.gear-item { border-top: 1px solid var(--hair); }
+.gear-item:last-child { border-bottom: 1px solid var(--hair); }
+.gear-item h3 { font-weight: 400; }
+.story-body .gear-kind, .story-body .gear-meta { font-family: var(--mono); font-size: 10px; }
+.gear-photos a { border-radius: 2px; }
+
+/* ---------- Lab ---------- */
+.lab-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 16px; margin-top: 28px; }
+.lab-row { grid-template-columns: 1fr auto; gap: 10px; height: 100%; padding: 14px 16px 18px; border: 1px solid var(--ink); border-radius: var(--r); transition: border-color .15s ease; }
+.lab-row:hover { padding-left: 16px; border-color: var(--accent); }
+.lab-row-number { grid-column: 1; grid-row: 1; padding: 0; color: var(--accent); font-family: var(--mono); font-size: 11px; }
+.lab-row-date { grid-column: 2; grid-row: 1; padding: 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0; }
+.lab-row-body { grid-column: 1 / -1; grid-row: 2; padding-top: 10px; border-top: 1px solid var(--ink); }
+.lab-row-body h2 { margin-bottom: 10px; font-size: clamp(28px, 3vw, 40px); font-weight: 400; letter-spacing: -.02em; }
+.lab-row-body p { color: var(--ink); }
+.lab-row-arrow { display: none; }
+.lab-experiment-heading h1 { font-weight: 400; letter-spacing: -.03em; }
+.lab-stage { overflow: hidden; border: 1px solid var(--ink); border-radius: var(--r); background: var(--paper); }
+.lab-controls { border-top: 1px solid var(--ink); }
+.lab-readout { font-family: var(--mono); letter-spacing: 0; }
+.lab-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.lab-experiment-notes { border-top: 1px solid var(--ink); }
+.lab-experiment-notes h2 { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: 0; color: var(--accent); }
+.lab-experiment-notes ul { color: var(--ink); }
+.lab-experiment-next { font-weight: 400; letter-spacing: -.02em; }
+.lab-experiment-next > span:first-child { font-family: var(--mono); font-weight: 400; letter-spacing: 0; }
+
+/* ---------- フッター ---------- */
+.site-footer { margin-top: 24px; padding-top: 32px; padding-bottom: 24px; border-top: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+.footer-top { padding-bottom: 32px; }
+.footer-kicker { color: var(--accent); font-family: var(--mono); font-weight: 400; }
+.footer-profile h2 { font-weight: 400; letter-spacing: -.02em; }
+.footer-profile > p:last-child { color: var(--muted); }
+.footer-bottom { border-top: 1px solid var(--ink); color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
+
+/* ---------- ローディング（明るい紙に黒い線） ---------- */
+html[data-intro="play"] .intro { background: var(--paper); }
+.intro-line { stroke: var(--ink); stroke-width: 2; }
+
+/* ---------- スマホ ---------- */
+@media (max-width: 640px) {
+  .header-inner { flex-wrap: wrap; padding: 10px 0; }
+  .wordmark { font-size: 15px; }
+  .desktop-nav { order: 2; width: 100%; gap: 6px; margin: 8px 0 0; }
+  .desktop-nav a { flex: 1; justify-content: center; padding: 7px 4px; font-size: 11px; }
+  .section-heading h1 { font-size: clamp(40px, 12vw, 64px); }
+
+  .photo-card, .home-work-grid .photo-card, .photo-rail .photo-card, .home-work-grid .project-tile { padding: 6px; border-radius: var(--r); }
+  .home-work-grid > .project-card-link, .home-work-grid .photo-card, .photo-rail .photo-card { margin-bottom: 8px; }
+  .card-title { margin-bottom: 6px; font-size: 11px; }
+  .card-caption { margin-top: 6px; padding-top: 5px; font-size: 8px; }
+
+  .home-hero { padding: 12px; }
+  .home-hero-head { flex-direction: column; gap: 6px; }
+  .home-hero-head h1 { font-size: 38px; }
+  .home-hero-stage { height: 46vh; min-height: 280px; }
+  .home-hero-caption { font-size: 11px; }
+  .home-feed-heading { margin-top: 32px; }
+  .home-feed-heading > span { position: static; font-size: 10px; }
+  .home-filter-tab { padding: 6px 10px; font-size: 12px; }
+
+  .lab-row-body h2 { font-size: 30px; }
+  .timeline-item { padding: 14px; }
+}
+
+/* ---------- 細部 ---------- */
+.scroll-progress { background: transparent; }
+.scroll-progress span { background: var(--accent); }
+.footer-profile { max-width: 560px; }
+.footer-profile h2 { font-size: clamp(20px, 2.2vw, 28px); word-break: keep-all; }
+
+/* ---------- トップの制作/記事カード（v2: 画像が見切れない形） ---------- */
+.home-work-grid .project-tile-body { display: flex; flex-direction: column; aspect-ratio: 1 / 1.41421356; overflow: hidden; }
+.project-tile-image { position: relative; flex: none; aspect-ratio: 3 / 2; overflow: hidden; background: #ececea; }
+.project-tile-image img { object-fit: contain; }
+.project-tile-image .project-card-tech { position: absolute; left: 12px; bottom: 10px; color: var(--ink); font-size: clamp(28px, 3.4vw, 48px); }
+.project-tile-text { display: flex; flex: 1; flex-direction: column; min-height: 0; padding-top: 14px; }
+.project-tile-kind { margin: 0; color: var(--accent); font-family: var(--mono); font-size: 10px; }
+.project-tile-text h3 { margin: 8px 0 8px; font-size: clamp(22px, 2.4vw, 34px); font-weight: 400; letter-spacing: -.02em; line-height: 1.25; }
+.project-tile-summary { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.project-tile-more { margin-top: auto; font-size: 13px; }
+.home-work-grid .project-card-link:hover .project-tile-more, .home-work-grid .project-card-link:hover h3 { color: var(--accent); }
+
+/* Works 一覧のカードも画像を見切らない */
+.project-card-grid .project-card-cover { aspect-ratio: 3 / 2; }
+.project-card-grid .project-card-cover img { object-fit: contain; }
+
+/* ---------- About: できること ---------- */
+
+/* ---------- Photography: 地図の枠を地図に合わせる ---------- */
+.photo-map-layout-japan { grid-template-columns: max-content minmax(0, 1fr); }
+.photo-map-layout-japan .photo-map-stage { width: calc(var(--map-fit) + 26px); max-width: 100%; }
+.photo-map-layout-japan .photo-map-canvas { width: 100%; }
+.photo-map-layout-japan .photo-map-thumbs { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+
+@media (max-width: 900px) {
+  .photo-map-layout-japan { grid-template-columns: minmax(0, 1fr); }
+  .photo-map-layout-japan .photo-map-stage { justify-self: center; }
+}
+@media (max-width: 640px) {
+  .project-tile-text { padding-top: 8px; }
+  .project-tile-kind { font-size: 8px; }
+  .project-tile-text h3 { margin: 4px 0; font-size: 15px; }
+  .project-tile-summary { font-size: 11px; line-height: 1.6; }
+  .project-tile-more { font-size: 10px; }
+}
+
+/* =====================================================================
+ * 独自要素: フィールドノート × 手書きの鉛筆 × カメラのファインダー
+ * （参考サイトの「角丸の枠だらけ」から離れ、このサイトの素材を主役にする）
+ * ===================================================================== */
+:root { --r: 0px; }
+
+/* フィールドノート: 方眼のような点の地紋 */
+body { background-color: var(--paper); background-image: radial-gradient(rgba(17, 17, 17, .085) 1px, transparent 1.3px); background-size: 18px 18px; }
+.site-header { background: var(--paper); }
+
+/* ---------- 鉛筆の丸 ---------- */
+.pencil-mark { position: absolute; top: -5px; left: -9px; width: calc(100% + 18px); height: calc(100% + 10px); overflow: visible; pointer-events: none; }
+.pencil-mark path { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: pencil-draw .7s cubic-bezier(.4, 0, .2, 1) .05s forwards; }
+@keyframes pencil-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .pencil-mark path { animation: none; stroke-dashoffset: 0; } }
+
+/* ヘッダー: 枠付きボタンをやめ、現在地を鉛筆で囲む */
+.wordmark { display: inline-flex; align-items: baseline; gap: 10px; padding: 0; border: 0; font-size: 19px; font-weight: 500; }
+.wordmark small { color: var(--accent); font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .04em; }
+.wordmark:hover { background: none; color: var(--ink); }
+.desktop-nav { gap: 6px; }
+.desktop-nav a { position: relative; padding: 8px 12px; border: 0; background: none; }
+.desktop-nav a:hover { background: none; color: var(--accent); }
+.desktop-nav a[aria-current="page"] { color: var(--ink); }
+.desktop-nav a[aria-current="page"]:hover { background: none; color: var(--accent); }
+
+/* タブ（一覧の絞り込み・地図の範囲）も同じく鉛筆の丸で選択を示す */
+.home-filter-tab { position: relative; padding: 7px 12px; border: 0; background: none; }
+.home-filter-tab:hover { background: none; color: var(--accent); }
+.home-filter-tab[aria-selected="true"] { background: none; color: var(--ink); }
+.home-filter-tabs { gap: 10px; overflow: visible; }
+
+/* 戻る・次へなどのリンクは枠なしの文字にし、ホバーで波線 */
+.photo-detail-back, .story-back, .story-repository, .story-more, .photo-map-back, .photo-map-switch { padding: 6px 0; border: 0; background: none; }
+.photo-detail-back:hover, .story-back:hover, .story-repository:hover, .story-more:hover, .photo-map-back:hover, .photo-map-switch:hover {
+  background: none;
+  color: var(--accent);
+  text-decoration: underline wavy;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.story-footer { gap: 24px; }
+
+/* ---------- フィールドノートの見出し ---------- */
+.section-heading { border-bottom: 0; padding-bottom: 0; }
+.section-note { margin: 0 0 6px; color: var(--accent); font-family: var(--mono); font-size: 11px; }
+.contour-rule { display: block; width: 100%; height: 34px; margin-top: clamp(24px, 3vw, 40px); }
+.contour-rule path { fill: none; stroke: var(--ink); stroke-width: .8px; opacity: .4; }
+.contour-rule path.is-index { stroke-width: 1.3px; opacity: .9; }
+
+/* 制作/記事カード */
+.home-work-grid .project-tile .project-tile-image { background: #ececea; }
+
+/* 写真の詳細: 座標（市区町村の代表点） */
+.photo-detail-coord { font-family: var(--mono); }
+.photo-detail-coord small { display: block; color: var(--muted); font-size: 10px; }
+
+/* ---------- ヒーロー: 図番号と手書きの注記 ---------- */
+.home-hero-label { position: absolute; top: 0; left: 0; z-index: 1; margin: 0; padding: 2px 8px 2px 0; background: var(--paper); color: var(--accent); font-family: var(--mono); font-size: 10px; }
+.home-hero-hint { display: flex; align-items: flex-end; gap: 4px; color: var(--accent); font-family: var(--font); font-size: 13px; white-space: nowrap; }
+.home-hero-hint svg { width: 48px; height: 24px; transform: scaleX(-1) rotate(-8deg); }
+.home-hero-hint path { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 640px) {
+  .wordmark small { display: none; }
+  .desktop-nav a { padding: 7px 4px; }
+  .home-filter-tab { padding: 6px 8px; }
+  .contour-rule { height: 24px; }
+}
+
+/* =====================================================================
+ * v5: 写真カードは写真だけ / 制作・記事カードは要点だけ
+ * ===================================================================== */
+
+/* 写真カード: 枠・余白・キャプションなし */
+.photo-card,
+.home-work-grid .photo-card,
+.photo-rail .photo-card { padding: 0; border: 0; border-radius: 0; background: none; }
+.photo-card .photo-frame img { transition: opacity .2s ease; }
+.photo-card:hover .photo-frame img { opacity: .86; }
+.photo-card-link:focus-visible { outline-offset: 3px; }
+
+/* 制作/記事カード（トップ・Works共通） */
+.project-card,
+.home-work-grid .project-card,
+.home-work-grid .project-tile,
+.project-card-grid .project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--paper);
+  box-shadow: none;
+  transform: none;
+  transition: border-color .15s ease;
+}
+.project-card-link:hover .project-card,
+.home-work-grid .project-card-link:hover .project-card,
+.project-card-grid .project-card-link:hover .project-card { border-color: var(--accent); box-shadow: none; transform: none; }
+/* トップでは縦位置の写真と同じ縦横比 */
+.home-work-grid .project-card.project-tile { height: auto; aspect-ratio: 1 / 1.41421356; }
+.project-card-image { position: relative; flex: none; aspect-ratio: 3 / 2; overflow: hidden; background: #ececea; }
+.project-card-image img { object-fit: contain; }
+.project-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-height: 0; padding-top: 14px; }
+.project-card .project-card-meta,
+.home-work-grid .project-card-meta,
+.project-card-grid .project-card-meta { display: flex; justify-content: flex-start; gap: 12px; margin: 0; color: var(--accent); font-family: var(--mono); font-size: 11px; letter-spacing: .02em; }
+.project-card-meta span + span { color: var(--muted); }
+.project-card-body h3 { margin: 8px 0 0; font-size: clamp(20px, 2.2vw, 30px); font-weight: 400; letter-spacing: -.02em; line-height: 1.3; }
+.project-card-techs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.project-card-techs li { padding: 3px 8px; border: 1px solid var(--hair); color: var(--ink); font-family: var(--mono); font-size: 11px; }
+.project-card .project-card-more,
+.project-card-grid .project-card-more { display: inline-flex; align-items: center; margin-top: auto; padding: 7px 16px; border: 1px solid var(--ink); border-radius: var(--r); color: var(--ink); font-family: var(--mono); font-size: 12px; transition: background .15s, color .15s, border-color .15s; }
+.project-card-link:hover .project-card-more { border-color: var(--accent); background: var(--accent); color: #fff; }
+.project-card-link:hover .project-card-body h3 { color: var(--accent); }
+
+/* ヒーロー: 説明文を外したぶん下の余白を整える */
+.home-hero { padding-bottom: 14px; }
+
+@media (max-width: 640px) {
+  .home-work-grid .project-card, .home-work-grid .project-tile { padding: 6px; }
+  .project-card-body { padding-top: 8px; }
+  .project-card .project-card-meta, .home-work-grid .project-card-meta { gap: 6px; font-size: 8px; }
+  .project-card-body h3 { margin-top: 4px; font-size: 14px; }
+  .project-card-techs { gap: 3px; margin-top: 6px; }
+  .project-card-techs li { padding: 1px 4px; font-size: 8px; }
+  .project-card .project-card-more { padding: 4px 8px; font-size: 9px; }
+  .project-card-grid .project-card-body h3 { font-size: 18px; }
+  .project-card-grid .project-card-meta { font-size: 10px; }
+  .project-card-grid .project-card-techs li { font-size: 10px; padding: 2px 6px; }
+  .project-card-grid .project-card-more { font-size: 11px; padding: 6px 12px; }
+}
+/* ヒーローの注記と数値は、等高線と重ならないよう紙色の下地を敷く */
+.home-hero-hint, .contour-bare-readout { padding: 2px 6px; background: var(--paper); }
+
+/* =====================================================================
+ * v6: 写真詳細は枠線なし / more… は余白いっぱいの一筆書きの丸
+ * ===================================================================== */
+.photo-detail-image { border: 0; border-radius: 0; background: none; }
+.photo-detail-image img { padding: 0; }
+.photo-detail-meta { padding: 0; border: 0; border-top: 1px solid var(--ink); border-radius: 0; }
+.photo-detail-meta > div:last-child { border-bottom: 1px solid var(--hair); }
+
+.project-card .project-card-more,
+.project-card-grid .project-card-more {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  align-self: stretch;
+  min-height: 64px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: clamp(14px, 1.4vw, 18px);
+}
+.project-card-more svg { position: absolute; inset: 4px 6px; width: calc(100% - 12px); height: calc(100% - 8px); overflow: visible; }
+.project-card-more path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s ease, stroke-width .15s ease; }
+.project-card-link:hover .project-card-more,
+.project-card-link:focus-visible .project-card-more { border: 0; background: none; color: var(--accent); }
+.project-card-link:hover .project-card-more path,
+.project-card-link:focus-visible .project-card-more path { stroke: var(--accent); stroke-width: 2; }
+/* Worksの一覧は文字の下に余白が少ないので、丸が潰れないよう高さを確保 */
+.project-card-grid .project-card-more { min-height: 120px; }
+@media (max-width: 640px) {
+  .project-card .project-card-more { min-height: 40px; margin-top: 8px; font-size: 11px; }
+  .project-card-more svg { inset: 2px 3px; width: calc(100% - 6px); height: calc(100% - 4px); }
+}
+
+/* =====================================================================
+ * v7: ホバーで鉛筆が写真を丸く囲う / できることは1行ずつ
+ * ===================================================================== */
+.photo-frame, .project-card-image { position: relative; }
+.pencil-hover { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.pencil-hover path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: .7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset .25s ease;
+}
+.photo-card-link:hover .pencil-hover path,
+.photo-card-link:focus-visible .pencil-hover path,
+.project-card-link:hover .pencil-hover path,
+.project-card-link:focus-visible .pencil-hover path { stroke-dashoffset: 0; transition: stroke-dashoffset .75s cubic-bezier(.45, 0, .2, 1); }
+/* 丸が主役になるよう、写真を薄くする動きはやめる */
+.photo-card:hover .photo-frame img { opacity: 1; }
+@media (hover: none) { .pencil-hover { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pencil-hover path, .photo-card-link:hover .pencil-hover path, .project-card-link:hover .pencil-hover path { transition: none; }
+}
+
+.skill-rows { margin: 0; border-top: 1px solid var(--ink); }
+.skill-rows > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.skill-rows dt { color: var(--muted); font-size: 13px; }
+.skill-rows dd { margin: 0; font-family: var(--mono); font-size: 14px; }
+@media (max-width: 640px) {
+  .skill-rows > div { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 12px 0; }
+  .skill-rows dd { font-size: 12px; }
+}

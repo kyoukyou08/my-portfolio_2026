@@ -6,7 +6,7 @@ import SkillGroups from "@/components/SkillGroups";
 export default function AboutPage() {
   return (
     <div className="page-shell section-wrap about-page">
-      <SectionHeading title="たざわきょうすけです。" />
+      <SectionHeading title="たざわきょうすけ" note="No.00 — Profile" />
       <Reveal className="about-layout">
         <div className="about-copy">
           <SocialLinks className="about-social-links" />
@@ -26,12 +26,13 @@ export default function AboutPage() {
               <span>職業</span>
               <strong>大手SIer / 基盤開発</strong>
             </div>
-            <div className="profile-fact-skills">
-              <span>できること</span>
-              <SkillGroups className="profile-skill-groups" />
-            </div>
           </div>
         </div>
+      </Reveal>
+
+      <Reveal as="section" className="subsection">
+        <h2 className="subsection-title">できること</h2>
+        <SkillGroups />
       </Reveal>
 
       <Reveal as="section" className="subsection">

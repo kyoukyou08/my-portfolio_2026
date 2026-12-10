@@ -22,7 +22,7 @@
 
 初回は **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定してください。Slack通知を有効にする場合は、Slack Incoming Webhook URLを **Settings → Secrets and variables → Actions** の `SLACK_WEBHOOK_URL` に登録します。URLはリポジトリへコミットしません。
 
-このサイトは静的配信のため、アプリケーションサーバーやデータベースを持ちません。問い合わせフォームは訪問者のメールアプリを開く方式です。
+このサイトは静的配信のため、アプリケーションサーバーやデータベースを持ちません。
 
 ## ローカル開発
 
@@ -37,13 +37,23 @@ GitHub Pages向けの静的出力を確認する場合:
 GITHUB_PAGES=true npm run build
 ```
 
+## データ生成
+
+```bash
+npm run photos:exif   # 元JPG（既定: ~/Pictures/書き出し_local）から撮影日・機材を src/data/photoExif.json に書き出す。GPSは出力しない
+npm run map:dots      # 撮影地マップのドット地図を src/data/mapDots.json に書き出す
+```
+
 ## 主なディレクトリ
 
 - `src/app/` — ページとレイアウト
 - `src/app/photography/[slug]/` — 写真詳細ページ
 - `src/app/projects/portfolio/` — ポートフォリオの制作記録
+- `src/app/lab/` — 技術とデザインの実験作品（一覧は `src/data/experiments.ts`）
 - `src/components/` — UIコンポーネント
 - `src/data/` — プロジェクト、写真・撮影情報、スキルのデータ
+- `src/data/photoPlaces.ts` — 写真の撮影地（市区町村単位）
+- `scripts/` — データ生成スクリプト
 - `public/images/` — ヒーロー画像と写真
 - `.github/workflows/deploy.yml` — ビルド、デプロイ、Slack通知
 - [`articles/portfolio-architecture.md`](./articles/portfolio-architecture.md) — ポートフォリオの構成

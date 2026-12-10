@@ -5,13 +5,15 @@ import { photographs } from "@/data/photographs";
 import { projects } from "@/data/projects";
 import PhotoCard from "@/components/PhotoCard";
 import ProjectCard from "@/components/ProjectCard";
+import ContourField from "@/components/lab/ContourField";
+import PencilMark from "@/components/PencilMark";
 import { shuffle } from "@/lib/shuffle";
 
 type HomeItem =
   | { type: "photo"; photoIndex: number }
   | { type: "project"; projectIndex: number };
 
-type FeedFilter = "all" | "photos" | "engineering";
+type FeedFilter = "all" | "photos" | "works";
 
 function createHomeFeed(): HomeItem[] {
   const items: HomeItem[] = [];
@@ -56,12 +58,12 @@ export default function HomePage() {
   const tabs = [
     { id: "all", label: "すべて", count: feed.length },
     { id: "photos", label: "写真", count: photographs.length },
-    { id: "engineering", label: "制作物", count: projects.length },
+    { id: "works", label: "制作/記事", count: projects.length },
   ] as const;
   const filteredFeed = feed.filter((item) => (
     activeFilter === "all"
     || (activeFilter === "photos" && item.type === "photo")
-    || (activeFilter === "engineering" && item.type === "project")
+    || (activeFilter === "works" && item.type === "project")
   ));
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -91,13 +93,24 @@ export default function HomePage() {
 
   return (
     <section className="home-feed section-wrap">
-      <header className="home-feed-heading">
-        <div>
-          <p className="eyebrow">仕事と写真</p>
-          <h1>つくること、見ること。</h1>
+      <header className="home-hero">
+        <div className="home-hero-head">
+          <h1>Kyosuke Tazawa</h1>
+          <p>Engineer / Photographer</p>
         </div>
-        <span>{filteredFeed.length}件の作品</span>
+        <div className="home-hero-stage">
+          <ContourField controls={false} />
+          <p className="home-hero-hint" aria-hidden="true">
+            <svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 26 C 14 24, 30 22, 40 12 M40 12 L 34 13 M40 12 L 39 18" /></svg>
+            さわると、山ができる
+          </p>
+        </div>
       </header>
+
+      <div className="home-feed-heading">
+        <h2>Index</h2>
+        <span>{filteredFeed.length}件</span>
+      </div>
       <div className="home-filter-tabs" role="tablist" aria-label="作品カテゴリ">
         {tabs.map((tab, index) => {
           const isSelected = activeFilter === tab.id;
@@ -120,6 +133,7 @@ export default function HomePage() {
             >
               <span>{tab.label}</span>
               <span className="home-filter-count">{String(tab.count).padStart(2, "0")}</span>
+              {isSelected && <PencilMark seed={index * 7 + 3} />}
             </button>
           );
         })}
@@ -139,6 +153,7 @@ export default function HomePage() {
                 key={`project-${project.name}`}
                 project={project}
                 index={item.projectIndex}
+                variant="tile"
               />
             );
           }

@@ -47,20 +47,32 @@ export default async function PhotographDetailPage({ params }: PageProps) {
               <dt>撮影地</dt>
               <dd>{photo.location || "未登録"}</dd>
             </div>
+            {photo.place && (
+              <div>
+                <dt>座標</dt>
+                <dd className="photo-detail-coord">
+                  {`${photo.place.lat >= 0 ? "N" : "S"} ${Math.abs(photo.place.lat).toFixed(2)}° / ${photo.place.lon >= 0 ? "E" : "W"} ${Math.abs(photo.place.lon).toFixed(2)}°`}
+                  <small>市区町村の代表点</small>
+                </dd>
+              </div>
+            )}
             <div>
               <dt>機材</dt>
               <dd>{photo.equipment.length > 0 ? photo.equipment.join(" / ") : "未登録"}</dd>
             </div>
-            {photo.year && (
+            {photo.settings && (
               <div>
-                <dt>撮影年</dt>
-                <dd>{photo.year}</dd>
+                <dt>設定</dt>
+                <dd>{photo.settings}</dd>
+              </div>
+            )}
+            {(photo.takenAt || photo.year) && (
+              <div>
+                <dt>撮影日</dt>
+                <dd>{photo.takenAt ? photo.takenAt.replaceAll("-", ".") : photo.year}</dd>
               </div>
             )}
           </dl>
-          <Link className="photo-detail-all" href="/photography/">
-            写真一覧へ <span aria-hidden="true">→</span>
-          </Link>
         </div>
       </div>
     </article>

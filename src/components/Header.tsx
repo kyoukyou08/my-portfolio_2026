@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import PencilMark from "@/components/PencilMark";
 
 const navigation = [
-  { href: "/about", label: "ABOUT" },
-  { href: "/engineering", label: "ENGINEERING" },
-  { href: "/photography", label: "PHOTOGRAPHY" },
-  { href: "/contact", label: "CONTACT" },
+  { href: "/about", label: "About" },
+  { href: "/works", label: "Works" },
+  { href: "/photography", label: "Photography" },
+  { href: "/lab", label: "Lab" },
 ];
 
 export default function Header() {
@@ -17,7 +18,7 @@ export default function Header() {
     basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) : pathname
   ).replace(/\/+$/, "") || "/";
   const activeHref = normalizedPath.startsWith("/projects/")
-    ? "/engineering"
+    ? "/works"
     : navigation.find(({ href }) =>
       normalizedPath === href || normalizedPath.startsWith(`${href}/`)
     )?.href;
@@ -31,7 +32,7 @@ export default function Header() {
           aria-label="ホーム"
           aria-current={normalizedPath === "/" ? "page" : undefined}
         >
-          KYOSUKETAZAWA<span>.</span>
+          Kyosuke Tazawa
         </Link>
         <nav className="desktop-nav" aria-label="メインナビゲーション">
           {navigation.map((item) => {
@@ -44,6 +45,7 @@ export default function Header() {
                 aria-current={isActive ? "page" : undefined}
               >
                 {item.label}
+                {isActive && <PencilMark seed={item.href.length * 13} key={item.href} />}
               </Link>
             );
           })}

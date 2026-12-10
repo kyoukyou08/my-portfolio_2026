@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function PortfolioProjectPage() {
   return (
     <article className="story-page section-wrap">
-      <Link className="story-back" href="/engineering/">
-        <span aria-hidden="true">←</span> 制作一覧へ戻る
+      <Link className="story-back" href="/works/">
+        <span aria-hidden="true">←</span> Works 一覧へ戻る
       </Link>
 
       <header className="story-heading">
@@ -100,7 +100,7 @@ export default function PortfolioProjectPage() {
           >
             ソースコードを見る <span aria-hidden="true">↗</span>
           </a>
-          <Link className="story-more" href="/engineering/">制作一覧へ戻る</Link>
+          <Link className="story-more" href="/works/">Works 一覧へ戻る</Link>
         </div>
       </div>
     </article>

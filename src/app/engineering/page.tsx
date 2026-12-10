@@ -1,23 +1,17 @@
-import SectionHeading from "@/components/SectionHeading";
-import { projects } from "@/data/projects";
-import Reveal from "@/components/Reveal";
-import ProjectCard from "@/components/ProjectCard";
-import SkillMap from "@/components/SkillMap";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { withBasePath } from "@/lib/paths";
 
-export default function EngineeringPage() {
+// 旧URL（/engineering/）から Works へ移動させる。静的書き出しのためサーバー側のリダイレクトは使えない
+export const metadata: Metadata = { title: "Works", robots: { index: false } };
+
+export default function EngineeringRedirect() {
   return (
-    <div className="page-shell section-wrap engineering-page">
-      <SectionHeading title="Engineering" description="基盤開発メイン。たまにフロントエンド。" />
-      <Reveal as="section" className="subsection first-subsection">
-        <h2 className="subsection-title">できること</h2>
-        <SkillMap />
-      </Reveal>
-      <Reveal as="section" className="subsection">
-        <h2 className="subsection-title">制作/開発/ブログ</h2>
-        <div className="project-card-grid">
-          {projects.map((project, index) => <ProjectCard project={project} index={index} key={project.name} />)}
-        </div>
-      </Reveal>
+    <div className="page-shell section-wrap">
+      <meta httpEquiv="refresh" content={`0; url=${withBasePath("/works/")}`} />
+      <p>
+        このページは移動しました。<Link href="/works/">Works</Link>
+      </p>
     </div>
   );
 }
