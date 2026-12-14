@@ -6,11 +6,10 @@ import PhotoMap from "@/components/PhotoMap";
 
 export default function PhotographyPage() {
   return (
-    <div className="page-shell section-wrap">
+    <div className="page-shell section-wrap photography-page">
       <SectionHeading
         title="Photography"
         description="動物、山、風景、スナップ"
-        note={`No.01 — ${photographs.length} entries / ${new Set(photographs.flatMap((photo) => (photo.place ? [photo.place.id] : []))).size} places`}
       />
       <PhotoMap photos={photographs} />
       <Reveal className="gallery-intro">

@@ -96,7 +96,6 @@ export default function HomePage() {
       <header className="home-hero">
         <div className="home-hero-head">
           <h1>Kyosuke Tazawa</h1>
-          <p>Engineer / Photographer</p>
         </div>
         <div className="home-hero-stage">
           <ContourField controls={false} />

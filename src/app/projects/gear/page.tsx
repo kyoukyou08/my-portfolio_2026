@@ -92,7 +92,6 @@ export default function GearPage() {
       </Link>
 
       <header className="story-heading">
-        <p className="eyebrow">使用機材</p>
         <h1>カメラ2台と、<br />レンズ2本。</h1>
         <p>写真を撮るときに使っている機材を紹介します。作例はこのサイトに載せている写真から選んでいます。</p>
       </header>

@@ -9,9 +9,8 @@ export default function LabPage() {
   return (
     <div className="page-shell section-wrap lab-page">
       <SectionHeading
-        note={`No.03 — ${experiments.length} experiments`}
         title="Lab"
-        description="技術とデザインの実験場。触って、動かして、遊べる小さな作品を置いています。"
+        description="動かして、遊べる小さな作品を置いています。"
       />
       <ol className="lab-list">
         {experiments.map((experiment, index) => (

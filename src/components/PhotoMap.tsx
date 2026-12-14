@@ -113,6 +113,9 @@ function buildClusters(view: ViewId, photos: Photograph[], distance: number, lab
 const formatCoordinate = (lat: number, lon: number) =>
   `${lat >= 0 ? "N" : "S"} ${Math.abs(lat).toFixed(2)}° / ${lon >= 0 ? "E" : "W"} ${Math.abs(lon).toFixed(2)}°`;
 
+/** 地図の高さ（画面の高さに対する割合）。横幅は地図の縦横比から決まる */
+const MAP_HEIGHT = "72vh";
+
 const pad = (value: number) => String(value).padStart(2, "0");
 
 const initialCamera = (view: ViewId): Camera => ({
@@ -400,7 +403,7 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
   const outlineOpacity = clamp((camera.k - 1.4) / 2.2, 0, 1);
   const canvasStyle = {
     "--map-ratio": `${map.width} / ${map.height}`,
-    "--map-width": `min(100%, calc(72vh * ${(map.width / map.height).toFixed(3)}))`,
+    "--map-width": `min(100%, calc(${MAP_HEIGHT} * ${(map.width / map.height).toFixed(3)}))`,
     touchAction: camera.k > 1.01 ? "none" : "pan-y",
   } as CSSProperties;
 
@@ -410,7 +413,6 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
     <section className="photo-map" aria-labelledby="photo-map-title">
       <header className="photo-map-heading">
         <div>
-          <p className="eyebrow">MAP</p>
           <h2 id="photo-map-title">撮影地</h2>
         </div>
         <div className="home-filter-tabs photo-map-tabs" role="tablist" aria-label="地図の範囲">
@@ -438,7 +440,7 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
       {/* 枠を地図の大きさに合わせるため、表示中の地図の縦横比を渡す */}
       <div
         className={`photo-map-layout photo-map-layout-${viewId}`}
-        style={{ "--map-fit": `calc(72vh * ${(map.width / map.height).toFixed(3)})` } as CSSProperties}
+        style={{ "--map-fit": `calc(${MAP_HEIGHT} * ${(map.width / map.height).toFixed(3)})` } as CSSProperties}
       >
         <div className="photo-map-stage">
           <div
@@ -551,7 +553,7 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
               </p>
               <p className="photo-map-mobile-hint">ピンをタップすると写真が表示されます</p>
               <ol className="photo-map-list">
-                {clusters.map((cluster, index) => (
+                {clusters.map((cluster) => (
                   <li key={cluster.key}>
                     <button
                       type="button"
@@ -560,7 +562,6 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
                       onMouseEnter={() => setHoveredKey(cluster.key)}
                       onMouseLeave={() => setHoveredKey(null)}
                     >
-                      <span className="photo-map-list-index">{pad(index + 1)}</span>
                       <span className="photo-map-list-name">{cluster.label}</span>
                       <span className="photo-map-list-count">{cluster.photos.length}枚</span>
                     </button>

@@ -15,7 +15,6 @@ export default function PortfolioProjectPage() {
       </Link>
 
       <header className="story-heading">
-        <p className="eyebrow">制作記録</p>
         <h1>技術と写真を、<br />ひとつのサイトに。</h1>
         <p>
           何を考えて作り、どうやって公開したのか。ポートフォリオ制作の流れを、

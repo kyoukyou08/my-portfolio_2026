@@ -874,10 +874,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .photo-map-panel h3 { margin: 14px 0 8px; font-size: 26px; font-weight: 500; letter-spacing: -.04em; }
 .photo-map-panel-meta { margin: 0 0 18px; color: var(--muted); font-size: 11px; line-height: 1.8; }
 .photo-map-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.photo-map-list button { display: grid; width: 100%; grid-template-columns: 28px 1fr auto; align-items: baseline; gap: 10px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: padding .2s, color .2s; }
+.photo-map-list button { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: padding .2s, color .2s; }
 .photo-map-list button:hover, .photo-map-list button.is-hovered { padding-left: 6px; color: var(--accent-coral); }
 .photo-map-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.photo-map-list-index { color: var(--muted); font-size: 9px; letter-spacing: .1em; }
 .photo-map-list-name { font-size: 15px; font-weight: 500; }
 .photo-map-list-count { color: var(--muted); font-size: 11px; }
 .photo-map-back, .photo-map-switch { display: inline-flex; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; transition: color .2s, gap .2s; }

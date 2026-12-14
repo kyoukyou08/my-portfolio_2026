@@ -2,16 +2,16 @@ import Reveal from "@/components/Reveal";
 import SocialLinks from "@/components/SocialLinks";
 import SectionHeading from "@/components/SectionHeading";
 import SkillGroups from "@/components/SkillGroups";
-import ProfileFacts from "@/components/ProfileFacts";
+import ProfileContour from "@/components/ProfileContour";
 
 export default function AboutPage() {
   return (
     <div className="page-shell section-wrap about-page">
-      <SectionHeading title="たざわきょうすけ" note="No.00 — Profile" />
+      <SectionHeading title="たざわきょうすけ" />
       <Reveal className="about-layout">
         <div className="about-copy">
           <SocialLinks className="about-social-links" />
-          <ProfileFacts />
+          <ProfileContour />
         </div>
       </Reveal>
 

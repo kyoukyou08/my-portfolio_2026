@@ -3,15 +3,16 @@ const facts = [
   { label: "職業", value: "エンジニア" },
 ];
 
+/** 出身地・職業。「できること」と同じ行表示（skill-rows）で並べる */
 export default function ProfileFacts({ className = "" }: { className?: string }) {
   return (
-    <div className={`profile-facts ${className}`.trim()}>
+    <dl className={`skill-rows profile-rows ${className}`.trim()}>
       {facts.map((fact) => (
         <div key={fact.label}>
-          <span>{fact.label}</span>
-          <strong>{fact.value}</strong>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }

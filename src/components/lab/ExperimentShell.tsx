@@ -17,7 +17,6 @@ export default function ExperimentShell({ slug, children }: Props) {
         <span aria-hidden="true">←</span> Lab 一覧へ戻る
       </Link>
       <header className="lab-experiment-heading">
-        <p className="eyebrow">EXPERIMENT {String(index + 1).padStart(2, "0")}</p>
         <h1>{experiment.title}</h1>
         <p>{experiment.summary}</p>
       </header>

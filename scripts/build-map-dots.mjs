@@ -15,7 +15,7 @@ const load = (name) => JSON.parse(readFileSync(require.resolve(`world-atlas/${na
 const JAPAN_ID = "392";
 
 const VIEWS = {
-  japan: { resolution: "10m", bounds: [128.4, 27.8, 146.0, 45.6], latStep: 0.12, refLat: 37, scale: 40, homeOnly: true, outline: true },
+  japan: { resolution: "10m", bounds: [125.0, 27.8, 149.0, 45.6], latStep: 0.12, refLat: 37, scale: 40, homeOnly: true, outline: true },
   world: { resolution: "110m", bounds: [-180, -56, 180, 78], latStep: 2.2, refLat: 0, scale: 4 },
 };
 

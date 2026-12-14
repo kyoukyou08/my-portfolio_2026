@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "map:dots": "node scripts/build-map-dots.mjs",
-    "photos:exif": "node scripts/extract-exif.mjs"
+    "photos:exif": "node scripts/extract-exif.mjs",
+    "map:osaka": "node scripts/build-osaka-outline.mjs"
   },
   "dependencies": {
     "next": "15.5.6",

@@ -176,11 +176,12 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 .photo-mosaic-gallery { margin-top: 0; }
 .photo-map { padding: 36px 0 0; border-bottom: 0; }
 .photo-map-heading h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 400; letter-spacing: -.02em; }
-.photo-map-layout { gap: 12px; }
-.photo-map-stage { padding: 12px; border: 1px solid var(--ink); border-radius: var(--r); }
-.photo-map-panel { top: 96px; padding: 14px; border: 1px solid var(--ink); border-radius: var(--r); }
+/* 地図と一覧は1つの枠の中に並べ、間に区切り線は引かない */
+.photo-map-layout { gap: 0; border: 1px solid var(--ink); border-radius: var(--r); background: var(--paper); }
+.photo-map-stage { padding: 12px; }
+.photo-map-panel { top: 96px; padding: 14px 16px 14px 8px; }
 .photo-map-panel h3 { font-size: 22px; font-weight: 400; letter-spacing: 0; }
-.photo-map-panel-meta, .photo-map-readout, .photo-map-list-index, .photo-map-list-count { font-family: var(--mono); }
+.photo-map-panel-meta, .photo-map-readout, .photo-map-list-count { font-family: var(--mono); }
 .photo-map-list { border-top: 1px solid var(--ink); }
 .photo-map-list button { border-bottom: 1px solid var(--hair); }
 .photo-map-list-name { font-weight: 400; }
@@ -202,13 +203,7 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 
 /* ---------- About ---------- */
 .about-copy > p:not(.eyebrow) { color: var(--ink); font-size: 14px; }
-/* 出身地・職業: 枠なしで横並び。等幅ラベル + 値を縦棒で区切る */
 .about-page .about-social-links { margin-bottom: 18px; }
-.profile-facts { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 0; padding: 0; border: 0; border-radius: 0; }
-.profile-facts > div { display: flex; align-items: baseline; gap: 10px; padding: 0 20px; border: 0; border-left: 1px solid var(--hair); }
-.profile-facts > div:first-child { padding-left: 0; border-left: 0; }
-.profile-facts > div > span { flex: none; color: var(--accent); font-family: var(--mono); font-size: 11px; }
-.profile-facts strong { max-width: none; font-size: 14px; font-weight: 400; text-align: left; }
 .about-page .subsection { padding-top: clamp(36px, 4.5vw, 56px); }
 .timeline { display: grid; gap: 12px; border-top: 0; }
 .timeline-item { padding: 16px; border: 1px solid var(--ink); border-radius: var(--r); }
@@ -305,8 +300,18 @@ html[data-intro="play"] .intro { background: var(--paper); }
 /* ---------- 細部 ---------- */
 .scroll-progress { background: transparent; }
 .scroll-progress span { background: var(--accent); }
-.footer-profile { max-width: 560px; }
-.footer-profile h2 { font-size: clamp(20px, 2.2vw, 28px); word-break: keep-all; }
+/* フッター: 左にプロフィールとSNS、右にランダムな写真 */
+.footer-top { align-items: stretch; }
+.footer-profile { justify-self: start; width: 100%; max-width: 460px; }
+.footer-photo { justify-self: end; width: 100%; max-width: 520px; margin: 0; }
+.footer-photo-frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--ink); border-radius: var(--r); background: #ececea; }
+.footer-photo-frame a { position: absolute; inset: 0; display: block; }
+.footer-photo-frame img { object-fit: cover; transition: transform .4s; }
+.footer-photo-frame a:hover img { transform: scale(1.02); }
+.footer-photo figcaption { margin-top: 8px; color: var(--muted); font-family: var(--mono); font-size: 10px; }
+@media (max-width: 640px) {
+  .footer-photo { justify-self: start; max-width: none; }
+}
 
 /* ---------- トップの制作/記事カード（v2: 画像が見切れない形） ---------- */
 .home-work-grid .project-tile-body { display: flex; flex-direction: column; aspect-ratio: 1 / 1.41421356; overflow: hidden; }
@@ -332,7 +337,29 @@ html[data-intro="play"] .intro { background: var(--paper); }
 .photo-map-layout-japan .photo-map-canvas { width: 100%; }
 .photo-map-layout-japan .photo-map-thumbs { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
 
+/* PC（地図と横並び）では、右の一覧パネルを地図の枠と同じ高さにし、はみ出すリスト・サムネイルだけスクロールさせる。
+   height: 0 + min-height: 100% で、パネルの中身が行の高さを押し広げないようにする */
+@media (min-width: 901px) {
+  .photo-map-layout { align-items: stretch; }
+  .photo-map-panel { position: relative; top: auto; display: flex; flex-direction: column; height: 0; min-height: 100%; }
+  .photo-map-panel > * { flex-shrink: 0; }
+  .photo-map-panel > .photo-map-list,
+  .photo-map-panel > .photo-map-thumbs { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .photo-map-panel > .photo-map-thumbs { align-content: start; padding-right: 4px; }
+  /* スクロールバーはアクセント色（Firefox / Chrome は scrollbar-color、Safari は ::-webkit-scrollbar） */
+  .photo-map-panel > .photo-map-list,
+  .photo-map-panel > .photo-map-thumbs { scrollbar-color: var(--accent) transparent; }
+  .photo-map-panel > .photo-map-list::-webkit-scrollbar,
+  .photo-map-panel > .photo-map-thumbs::-webkit-scrollbar { width: 6px; }
+  .photo-map-panel > .photo-map-list::-webkit-scrollbar-track,
+  .photo-map-panel > .photo-map-thumbs::-webkit-scrollbar-track { background: transparent; }
+  .photo-map-panel > .photo-map-list::-webkit-scrollbar-thumb,
+  .photo-map-panel > .photo-map-thumbs::-webkit-scrollbar-thumb { border-radius: 3px; background: var(--accent); }
+  .photo-map-panel > .photo-map-switch { margin-top: 14px; }
+}
+
 @media (max-width: 900px) {
+  .photo-map-panel { padding: 4px 14px 14px; }
   .photo-map-layout-japan { grid-template-columns: minmax(0, 1fr); }
   .photo-map-layout-japan .photo-map-stage { justify-self: center; }
 }
@@ -554,4 +581,100 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 @media (max-width: 640px) {
   .skill-rows > div { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 12px 0; }
   .skill-rows dd { font-size: 12px; }
+}
+
+/* 一覧パネルは画面幅に合わせたGridにし、カード間隔をgapで揃える */
+.home-feed,
+.photography-page { container-type: inline-size; }
+.home-work-grid,
+.photo-rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-count: initial;
+  grid-auto-flow: row dense;
+  grid-auto-rows: calc(14.1421356cqw - 12.79px);
+  gap: 12px;
+}
+.home-work-grid > .photo-card,
+.home-work-grid > .project-card-link,
+.photo-rail > .photo-card { margin: 0; }
+.home-work-grid > .photo-card.photo-portrait,
+.photo-rail > .photo-card.photo-portrait,
+.home-work-grid > .project-card-link { grid-row: span 2; }
+.home-work-grid .photo-card .photo-frame,
+.photo-rail .photo-card .photo-frame {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+}
+.project-card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1200px) {
+  .home-work-grid,
+  .photo-rail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: calc(17.67767cqw - 12.364px);
+  }
+  .project-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .home-work-grid,
+  .photo-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: calc(23.57023cqw - 11.657px);
+  }
+  .project-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .home-work-grid,
+  .photo-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: calc(35.35534cqw - 10.243px);
+  }
+  .project-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* about: 出身地・職業と連動する等高線。図形の周りの等高線が退いて空白ができる */
+/* 等高線の中に置くボタン。地形の頂上として描かれ（縁は頂上の等高線）、文字も頂上と一緒に漂う */
+.profile-contour-controls { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 1; transition: opacity .6s .35s, visibility 0s; }
+/* 初回は少し遅れてフェードインさせ、その間に JS が山頂へ移す（表示そのものは JS に頼らない） */
+.profile-contour-chip { animation: profile-chip-rise .7s .45s both; }
+@keyframes profile-chip-rise { from { opacity: 0; } }
+.profile-contour-stage[data-pinned] .profile-contour-controls { visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
+.profile-contour-chip { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; white-space: nowrap; padding: 5px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--accent); font: inherit; font-size: 15px; font-weight: 500; letter-spacing: .06em; line-height: 1.2; cursor: pointer; transition: color .15s; }
+.profile-contour-chip:hover { color: var(--ink); }
+.profile-contour-chip:focus-visible { outline: 1px dashed var(--accent); outline-offset: 6px; }
+
+.profile-contour-stage { position: relative; height: clamp(400px, 44vw, 500px); overflow: hidden; border: 1px solid var(--ink); border-radius: var(--r); background: var(--paper); }
+.profile-contour-canvas { display: block; width: 100%; height: 100%; }
+.profile-contour-stage:focus { outline: none; }
+.profile-contour-stage[data-pinned] { cursor: pointer; }
+
+.profile-contour-pin { position: absolute; display: inline-flex; align-items: center; gap: 8px; margin: -4px 0 0 -4px; color: var(--ink); font-family: var(--mono); font-size: 11px; line-height: 1; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.profile-contour-pin i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(236, 82, 75, .18); }
+.profile-contour-stage[data-mode="hometown"] .profile-contour-pin { opacity: 1; transition: opacity .5s .5s; }
+
+.profile-contour-job { position: absolute; top: 50%; left: 50%; width: min(400px, calc(100% - 96px)); margin: 0; translate: -50% -50%; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.profile-contour-stage[data-mode="job"] .profile-contour-job { opacity: 1; transition: opacity .5s .35s; }
+/* PC はホバーで先に見せるので、大阪の輪郭と同じ右側に出し、左側の山頂（ボタン）と重ねない */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .profile-contour-job { left: auto; right: 48px; width: min(400px, 46%); translate: 0 -50%; }
+}
+.profile-contour-title { margin: 0 0 16px; font-size: clamp(30px, 4vw, 42px); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+.profile-contour-stack { margin: 0; border-top: 1px solid var(--ink); }
+.profile-contour-stack > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--hair); }
+.profile-contour-stack dt { color: var(--muted); font-size: 12px; }
+.profile-contour-stack dd { margin: 0; font-family: var(--mono); font-size: 13px; }
+
+.profile-contour-legend { position: absolute; left: 10px; bottom: 8px; padding: 2px 6px; background: var(--paper); color: var(--muted); font-family: var(--mono); font-size: 10px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.profile-contour-stage[data-mode="hometown"] .profile-contour-legend { color: var(--accent); }
+.profile-contour-back { margin-left: 12px; color: var(--muted); font-style: normal; }
+.profile-contour-back::before { content: "← "; }
+
+@media (max-width: 640px) {
+  .profile-contour-stage { height: 500px; }
+  .profile-contour-job { width: calc(100% - 64px); }
+  .profile-contour-stack > div { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; }
+  .profile-contour-stack dd { font-size: 12px; }
 }
