@@ -102,7 +102,7 @@ export default function HomePage() {
           <ContourField controls={false} />
           <p className="home-hero-hint" aria-hidden="true">
             <svg viewBox="0 0 60 30" aria-hidden="true"><path d="M2 26 C 14 24, 30 22, 40 12 M40 12 L 34 13 M40 12 L 39 18" /></svg>
-            さわると、山ができる
+            自分だけの山をつくろう
           </p>
         </div>
       </header>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SocialLinks from "@/components/SocialLinks";
+import ProfileFacts from "@/components/ProfileFacts";
 
 export default function Footer() {
   return (
@@ -10,8 +11,7 @@ export default function Footer() {
         </div>
         <div className="footer-profile">
           <p className="footer-kicker">プロフィール</p>
-          <h2>エンジニア / フォトグラファー</h2>
-          <p>ITと写真をしています。( ・∇・)</p>
+          <ProfileFacts />
         </div>
       </div>
       <div className="footer-bottom">

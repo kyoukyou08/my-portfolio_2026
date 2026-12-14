@@ -2,6 +2,7 @@ import Reveal from "@/components/Reveal";
 import SocialLinks from "@/components/SocialLinks";
 import SectionHeading from "@/components/SectionHeading";
 import SkillGroups from "@/components/SkillGroups";
+import ProfileFacts from "@/components/ProfileFacts";
 
 export default function AboutPage() {
   return (
@@ -10,23 +11,7 @@ export default function AboutPage() {
       <Reveal className="about-layout">
         <div className="about-copy">
           <SocialLinks className="about-social-links" />
-          <p>
-            大阪で育ち、大学では環境システムを学びました。卒業後は就職を機に上京し、
-            大手SIerで基盤開発業務に携わっています。
-          </p>
-          <p>
-            Nikon信者です。動物や風景、山、街並み、日々のスナップが好きです。
-          </p>
-          <div className="profile-facts">
-            <div>
-              <span>出身地</span>
-              <strong>大阪</strong>
-            </div>
-            <div>
-              <span>職業</span>
-              <strong>大手SIer / 基盤開発</strong>
-            </div>
-          </div>
+          <ProfileFacts />
         </div>
       </Reveal>
 

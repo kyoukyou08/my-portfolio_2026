@@ -202,11 +202,14 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 
 /* ---------- About ---------- */
 .about-copy > p:not(.eyebrow) { color: var(--ink); font-size: 14px; }
-.profile-facts { padding: 0 14px; border: 1px solid var(--ink); border-radius: var(--r); }
-.profile-facts > div { border-bottom: 1px solid var(--hair); }
-.profile-facts > div:last-child { border-bottom: 0; }
-.profile-facts > div > span { font-family: var(--mono); font-size: 11px; }
-.profile-facts strong { font-size: 13px; font-weight: 400; }
+/* 出身地・職業: 枠なしで横並び。等幅ラベル + 値を縦棒で区切る */
+.about-page .about-social-links { margin-bottom: 18px; }
+.profile-facts { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 0; padding: 0; border: 0; border-radius: 0; }
+.profile-facts > div { display: flex; align-items: baseline; gap: 10px; padding: 0 20px; border: 0; border-left: 1px solid var(--hair); }
+.profile-facts > div:first-child { padding-left: 0; border-left: 0; }
+.profile-facts > div > span { flex: none; color: var(--accent); font-family: var(--mono); font-size: 11px; }
+.profile-facts strong { max-width: none; font-size: 14px; font-weight: 400; text-align: left; }
+.about-page .subsection { padding-top: clamp(36px, 4.5vw, 56px); }
 .timeline { display: grid; gap: 12px; border-top: 0; }
 .timeline-item { padding: 16px; border: 1px solid var(--ink); border-radius: var(--r); }
 .timeline-item > span { font-family: var(--mono); font-size: 11px; letter-spacing: 0; }
