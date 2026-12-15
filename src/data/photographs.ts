@@ -17,7 +17,7 @@ export type Photograph = {
   location: string;
   /** 撮影地（市区町村の代表点）。未登録ならマップに出さない */
   place?: Place;
-  /** YYYY-MM-DD */
+  /** YYYY-MM（撮影地と合わせて行動の時期が分からないよう日は持たない） */
   takenAt?: string;
   /** 焦点距離・F値・シャッター速度・ISO を整形したもの */
   settings?: string;

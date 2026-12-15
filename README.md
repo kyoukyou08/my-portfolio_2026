@@ -2,7 +2,7 @@
 
 エンジニア／フォトグラファーとしての制作物とプロフィールをまとめた、Next.js製のポートフォリオです。
 
-**公開サイト:** https://kyoukyou08.github.io/my-portfolio.app_2026/
+**公開サイト:** https://kyoukyou08.github.io/my-portfolio_2026/
 
 ## 技術スタック
 

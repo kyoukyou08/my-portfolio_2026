@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const basePath = isGitHubPages ? "/my-portfolio.app_2026" : "";
+const basePath = isGitHubPages ? "/my-portfolio_2026" : "";
 
 const nextConfig: NextConfig = {
   // 開発サーバーと本番ビルドで出力先を分ける。同じ .next を使うと、

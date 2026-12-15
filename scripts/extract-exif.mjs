@@ -2,6 +2,7 @@
 // 実行: npm run photos:exif [-- <元JPGのディレクトリ>]
 // 既定のディレクトリ: ~/Pictures/書き出し_local
 // 位置情報（GPS）は生活圏の特定につながるため出力しない。撮影地は src/data/photoPlaces.ts で手動管理する。
+// 撮影日も、撮影地と組み合わせると行動の時期が分かるため年月（YYYY-MM）までにする。
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -44,7 +45,7 @@ for (const file of files) {
   const lens = exif.LensModel ? String(exif.LensModel).trim() : undefined;
 
   output[file] = {
-    takenAt: taken ? `${taken.getFullYear()}-${pad(taken.getMonth() + 1)}-${pad(taken.getDate())}` : undefined,
+    takenAt: taken ? `${taken.getFullYear()}-${pad(taken.getMonth() + 1)}` : undefined,
     camera: CAMERA_NAMES[model] ?? model,
     lens: lens ? (LENS_NAMES[lens] ?? lens) : undefined,
     focalLength: exif.FocalLength ? Math.round(exif.FocalLength) : undefined,

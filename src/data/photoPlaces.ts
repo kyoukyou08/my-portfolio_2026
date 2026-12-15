@@ -1,5 +1,6 @@
 // 撮影地の定義。
 // 座標は撮影ポイントではなく市区町村の代表点（役所付近）に丸めて公開する。
+// 生活圏の手がかりになりやすい小さな市町村は、市区町村名も出さず都道府県（県庁付近）に丸める。
 // 新しい写真の撮影地を追加するときは、places に市区町村を足し、photoPlaceIds にファイル名を紐づける。
 
 export type Place = {
@@ -19,8 +20,7 @@ const placeList = [
   { id: "osaka-kita", label: "大阪府 大阪市北区", area: "大阪", country: "日本", lat: 34.705, lon: 135.498 },
   { id: "osaka-naniwa", label: "大阪府 大阪市浪速区", area: "大阪", country: "日本", lat: 34.659, lon: 135.5 },
   { id: "osaka-nishinari", label: "大阪府 大阪市西成区", area: "大阪", country: "日本", lat: 34.635, lon: 135.496 },
-  { id: "osaka-osakasayama", label: "大阪府 大阪狭山市", area: "大阪", country: "日本", lat: 34.504, lon: 135.556 },
-  { id: "osaka-chihayaakasaka", label: "大阪府 千早赤阪村", area: "大阪", country: "日本", lat: 34.44, lon: 135.608 },
+  { id: "osaka-pref", label: "大阪府", area: "大阪", country: "日本", lat: 34.686, lon: 135.52 },
   { id: "kyoto-sakyo", label: "京都府 京都市左京区", area: "京都", country: "日本", lat: 35.048, lon: 135.782 },
   { id: "shizuoka-izunokuni", label: "静岡県 伊豆の国市", area: "伊豆", country: "日本", lat: 35.028, lon: 138.929 },
   { id: "tokyo-ome", label: "東京都 青梅市", area: "青梅", country: "日本", lat: 35.788, lon: 139.276 },
@@ -69,12 +69,12 @@ export const photoPlaceIds: Partial<Record<string, PlaceId>> = {
   "Z52_0742.jpg": "osaka-naniwa",
   "DSC_7407.jpg": "osaka-nishinari",
   "DSC_7409.jpg": "osaka-nishinari",
-  "DSC_6971.jpg": "osaka-osakasayama",
-  "DSC_7003.jpg": "osaka-osakasayama",
-  "DSC_7351.jpg": "osaka-osakasayama",
-  "DSC_7532.jpg": "osaka-osakasayama",
-  "Z52_0337.jpg": "osaka-osakasayama",
-  "DSC_8685.jpg": "osaka-chihayaakasaka",
+  "DSC_6971.jpg": "osaka-pref",
+  "DSC_7003.jpg": "osaka-pref",
+  "DSC_7351.jpg": "osaka-pref",
+  "DSC_7532.jpg": "osaka-pref",
+  "Z52_0337.jpg": "osaka-pref",
+  "DSC_8685.jpg": "osaka-pref",
   // 京都
   "DSC_8423-2.jpg": "kyoto-sakyo",
   "DSC_8445.jpg": "kyoto-sakyo",

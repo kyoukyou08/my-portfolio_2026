@@ -93,7 +93,7 @@ export default function PortfolioProjectPage() {
         <div className="story-footer">
           <a
             className="story-repository"
-            href="https://github.com/kyoukyou08/my-portfolio.app_2026"
+            href="https://github.com/kyoukyou08/my-portfolio_2026"
             target="_blank"
             rel="noreferrer"
           >
