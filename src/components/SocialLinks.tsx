@@ -1,9 +1,8 @@
-type SocialPlatform = "github" | "instagram" | "x";
+type SocialPlatform = "github" | "instagram";
 
 const socialLinks: { label: string; href: string; platform: SocialPlatform }[] = [
   { label: "GitHub", href: "https://github.com/kyoukyou08", platform: "github" },
   { label: "Instagram", href: "https://www.instagram.com/", platform: "instagram" },
-  { label: "X", href: "https://x.com/", platform: "x" },
 ];
 
 function SocialIcon({ platform }: { platform: SocialPlatform }) {
@@ -21,12 +20,6 @@ function SocialIcon({ platform }: { platform: SocialPlatform }) {
           <circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" strokeWidth="1.8" />
           <circle cx="17.6" cy="6.6" r="1.1" fill="currentColor" />
         </>
-      )}
-      {platform === "x" && (
-        <path
-          fill="currentColor"
-          d="M18.9 2h3.3l-7.2 8.25L23.5 22h-6.65l-5.2-6.8L5.7 22H2.4l7.7-8.85L1.9 2h6.8l4.7 6.25L18.9 2Zm-1.16 18h1.83L7.73 3.89H5.77L17.74 20Z"
-        />
       )}
     </svg>
   );
