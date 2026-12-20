@@ -2,7 +2,7 @@ type SocialPlatform = "github" | "instagram";
 
 const socialLinks: { label: string; href: string; platform: SocialPlatform }[] = [
   { label: "GitHub", href: "https://github.com/kyoukyou08", platform: "github" },
-  { label: "Instagram", href: "https://www.instagram.com/", platform: "instagram" },
+  { label: "Instagram", href: "https://www.instagram.com/qiaojie72/", platform: "instagram" },
 ];
 
 function SocialIcon({ platform }: { platform: SocialPlatform }) {
