@@ -38,7 +38,8 @@ const EASE = 0.045;
 /** 職業パネルの文字と等高線の間にとる余白 */
 const JOB_PADDING = 28;
 
-const OSAKA_CITY = { lon: 135.5023, lat: 34.6937 };
+/** 出身地のピンを立てる位置（大阪府庁付近。写真マップの「大阪府」と同じ代表点） */
+const OSAKA_PREF = { lon: 135.52, lat: 34.686 };
 
 // マーチングスクエア: 4隅の状態(左上8 右上4 右下2 左下1) → 結ぶ辺(0上 1右 2下 3左)
 const SEGMENTS: number[][][] = [
@@ -165,11 +166,11 @@ export default function ProfileContour() {
       const polygon = osakaOutline.points.map(([x, y]) => [left + x * scale, top + y * scale] as Point);
 
       const [minLon, minLat, maxLon, maxLat] = osakaOutline.bounds;
-      const cityX = left + ((OSAKA_CITY.lon - minLon) / (maxLon - minLon)) * shapeWidth;
-      const cityY = top + ((maxLat - OSAKA_CITY.lat) / (maxLat - minLat)) * osakaOutline.height * scale;
+      const pinX = left + ((OSAKA_PREF.lon - minLon) / (maxLon - minLon)) * shapeWidth;
+      const pinY = top + ((maxLat - OSAKA_PREF.lat) / (maxLat - minLat)) * osakaOutline.height * scale;
       if (pinRef.current) {
-        pinRef.current.style.left = `${cityX}px`;
-        pinRef.current.style.top = `${cityY}px`;
+        pinRef.current.style.left = `${pinX}px`;
+        pinRef.current.style.top = `${pinY}px`;
       }
       return polygon;
     };
@@ -537,7 +538,7 @@ export default function ProfileContour() {
 
       <span ref={pinRef} className="profile-contour-pin" aria-hidden="true">
         <i />
-        大阪市
+        大阪府
       </span>
 
       <div ref={jobRef} className="profile-contour-job" aria-hidden={active !== "job"}>
