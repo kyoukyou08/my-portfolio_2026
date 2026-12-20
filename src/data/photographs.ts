@@ -1,5 +1,6 @@
 import { withBasePath } from "@/lib/paths";
 import photoExif from "@/data/photoExif.json";
+import photoSizes from "@/data/photoSizes.json";
 import { photoPlaceIds, places, type Place } from "@/data/photoPlaces";
 
 type PhotoExif = {
@@ -22,7 +23,6 @@ export type Photograph = {
   /** 焦点距離・F値・シャッター速度・ISO を整形したもの */
   settings?: string;
   year: string;
-  category: string;
   equipment: string[];
   comment: string;
   alt: string;
@@ -31,6 +31,8 @@ export type Photograph = {
   src?: string;
 };
 
+// 掲載する写真の一覧（[元のファイル名, 説明文]）。写真一覧では毎回シャッフルして表示する。
+// 追加の手順は README.md の「写真を追加する」を参照
 const photoAssets = [
   ["DA55ABE0-B0F2-443E-B6FB-9857448378BB.jpg", "岩場に立つライチョウ"],
   ["DSC_4676.jpg", "光と影が広がる石畳"],
@@ -158,74 +160,18 @@ const photoAssets = [
   ["Z52_4912.jpg", "夜の高架とビル群"],
   ["Z52_20261107-112444.jpg", "御嶽駅の木造駅舎"],
   ["Z52_4923.jpg", "軒先の玉こんにゃく"],
+  ["Z52_3584.jpg", "青い窓枠とオレンジの木"],
+  ["facade-balconies.jpg", "バルコニーの連なる建物"],
 ] as const;
 
-type PhotographDetails = Partial<Pick<Photograph, "location" | "year" | "category" | "equipment" | "comment">>;
+type PhotographDetails = Partial<Pick<Photograph, "location" | "year" | "equipment" | "comment">>;
 
+/** 写真ごとにコメントや撮影地の表記を手で上書きしたいときに使う（キーは元のファイル名） */
 const photographDetails: Record<string, PhotographDetails> = {};
 
-const portraitFiles = new Set([
-  "DSC_4680.jpeg",
-  "DSC_7252.jpeg",
-  "DSC_7351.jpg",
-  "DSC_7407.jpg",
-  "DSC_8423-2.jpg",
-  "Z52_0266.jpg",
-  "Z52_0742.jpg",
-  "Z52_0914.jpg",
-  "Z52_0962.jpg",
-  "Z52_2383.jpg",
-  "Z52_2390.jpg",
-  "Z52_4120.jpg",
-  "Z52_4931.jpg",
-  "Z52_5001.jpg",
-  "Z52_5071.jpg",
-  "Z52_5073.jpg",
-  "DSC_20250911-142948.jpg",
-  "DSC_20251002-095729.jpg",
-  "DSC_20251002-101806.jpg",
-  "DSC_20251006-190658.jpg",
-  "DSC_20251006-190949.jpg",
-  "DSC_20251018-163328.jpg",
-  "DSC_20251018-171225.jpg",
-  "DSC_20251018-183507.jpg",
-  "DSC_20251021-055626.jpg",
-  "DSC_6361.jpg",
-  "DSC_20251023-085638.jpg",
-  "DSC_20251023-090433.jpg",
-  "DSC_20251023-144029.jpg",
-  "DSC_20251031-192117.jpg",
-  "DSC_20251101-143721.jpg",
-  "DSC_20251107-165055.jpg",
-  "DSC_20251107-170750.jpg",
-  "DSC_20251107-170845.jpg",
-  "DSC_20251108-093100.jpg",
-  "Z52_20260101-152119.jpg",
-  "Z52_20260223-105259.jpg",
-  "Z52_20260223-105414.jpg",
-  "Z52_20260223-120000.jpg",
-  "Z52_20260226-140118.jpg",
-  "Z52_20260226-145021.jpg",
-  "Z52_20260226-153633.jpg",
-  "Z52_20260304-125436.jpg",
-  "Z52_20260305-165224.jpg",
-  "Z52_20260305-165708.jpg",
-  "Z52_20260307-112218.jpg",
-  "Z52_20260307-161922.jpg",
-  "Z52_20260308-123618.jpg",
-  "Z52_20260308-132724.jpg",
-  "Z52_20260308-132747.jpg",
-  "Z52_20260308-164213.jpg",
-  "Z52_20260309-140152.jpg",
-  "Z52_20260310-120712.jpg",
-  "Z52_20260312-152315.jpg",
-  "Z52_20260926-205932.jpg",
-  "Z52_4912.jpg",
-  "Z52_20261107-112444.jpg",
-  "Z52_4923.jpg",
-]);
-
 const exifByFile: Record<string, PhotoExif> = photoExif;
+/** webp ファイル名 → [幅, 高さ]。npm run photos:import で作り直す */
+const sizeByWebp: Record<string, number[]> = photoSizes;
 
 const formatSettings = (exif: PhotoExif) => {
   const parts = [
@@ -238,6 +184,8 @@ const formatSettings = (exif: PhotoExif) => {
 };
 
 export const photographs: Photograph[] = photoAssets.map(([file, alt]) => {
+  const webp = file.replace(/\.(jpe?g)$/i, ".webp");
+  const [width = 0, height = 0] = sizeByWebp[webp] ?? [];
   const details = photographDetails[file] ?? {};
   const exif = exifByFile[file] ?? {};
   const placeId = photoPlaceIds[file];
@@ -251,11 +199,10 @@ export const photographs: Photograph[] = photoAssets.map(([file, alt]) => {
     takenAt: exif.takenAt,
     settings: formatSettings(exif),
     year: details.year ?? exif.takenAt?.slice(0, 4) ?? "",
-    category: details.category ?? "",
     equipment: details.equipment ?? (exifEquipment.length > 0 ? exifEquipment : ["Nikon"]),
     comment: details.comment ?? "",
     alt,
-    orientation: portraitFiles.has(file) ? "portrait" : "landscape",
-    src: withBasePath(`/images/photography/${file.replace(/\.(jpe?g)$/i, ".webp")}`),
+    orientation: height > width ? "portrait" : "landscape",
+    src: withBasePath(`/images/photography/${webp}`),
   };
 });

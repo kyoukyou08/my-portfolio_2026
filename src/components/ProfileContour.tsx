@@ -31,8 +31,8 @@ const PEAK_STEP = 12;
 const PEAK_RADIUS = 3;
 const PEAK_CANDIDATES = 6;
 const CHIP_GAP = 150;
-/** ボタンを置かない端の余白(px)。下は凡例の分を空ける */
-const EDGE = { side: 22, bottom: 40 };
+/** ボタンを置かない端の余白(px) */
+const EDGE = { side: 22, bottom: 22 };
 /** 図形が出入りする速さ（1フレームあたりの追従率） */
 const EASE = 0.045;
 /** 職業パネルの文字と等高線の間にとる余白 */
@@ -267,7 +267,7 @@ export default function ProfileContour() {
 
     /**
      * ボタンを地形の山頂に置く。今の地形の局所最大を探し、高い候補の中からランダムに選ぶ。
-     * 端・凡例を避け、2つのボタンは CHIP_GAP 以上離す。PC ではホバーで先に見せる
+     * 端を避け、2つのボタンは CHIP_GAP 以上離す。PC ではホバーで先に見せる
      * 大阪の輪郭・職業パネルの範囲にも置かない（ホバー中のボタンと重ならないように）。
      * 条件に合う山頂がなければ、条件を満たすランダムな位置にする
      */
@@ -495,11 +495,6 @@ export default function ProfileContour() {
   };
   const close = () => setPinned(null);
 
-  const legend = {
-    hometown: "No.27 OSAKA  34.69°N / 135.50°E",
-    job: "OCCUPATION — ENGINEER",
-  } as const;
-
   // left / top は JS が山頂を選ぶまでの仮の位置（JS が動かなくてもボタンは見える）
   const chips: { mode: Mode; label: string; left: string; top: string }[] = [
     { mode: "hometown", label: "出身地", left: "22%", top: "62%" },
@@ -557,10 +552,6 @@ export default function ProfileContour() {
         </dl>
       </div>
 
-      <span className="profile-contour-legend" aria-live="polite">
-        {active ? legend[active] : canHover ? "出身地・職業にカーソルを合わせると地形が動きます" : "出身地・職業をタップすると地形が動きます"}
-        {pinned && <em className="profile-contour-back">余白をタップで戻る</em>}
-      </span>
     </div>
   );
 }

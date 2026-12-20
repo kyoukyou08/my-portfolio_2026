@@ -18,10 +18,9 @@
 
 body { background: var(--paper); color: var(--ink); font-family: var(--font); letter-spacing: .01em; }
 ::selection { background: rgba(236, 82, 75, .25); }
-.eyebrow, .hero-kicker { color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .04em; }
+.eyebrow { color: var(--accent); font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .04em; }
 
 /* ---------- 共通: 枠付きのボタン ---------- */
-.ui-box,
 .home-filter-tab,
 .photo-detail-back,
 .story-back,
@@ -81,9 +80,6 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 .tag-list span { padding: 4px 8px; border: 1px solid var(--ink); border-radius: var(--r); color: var(--ink); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
 
 /* ---------- カード（写真・制作物）共通の題とキャプション ---------- */
-.card-title { overflow: hidden; margin: 0 0 8px; font-size: 14px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
-.card-caption { overflow: hidden; margin: 8px 0 0; padding-top: 7px; border-top: 1px solid var(--ink); color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
-.card-caption span { color: var(--accent); }
 
 /* 写真カード */
 .photo-card,
@@ -100,7 +96,6 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 }
 .photo-card.photo-portrait, .photo-card.photo-landscape { aspect-ratio: auto; }
 .photo-card:hover, .photo-rail .photo-card:hover { border-color: var(--accent); transform: none; }
-.photo-card:hover .card-title { color: var(--accent); }
 .photo-card-link { position: static; display: block; }
 .photo-card-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .home-work-grid .photo-frame,
@@ -124,25 +119,15 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
   box-shadow: none;
   transition: border-color .15s ease;
 }
-.home-work-grid .project-tile .project-card-cover { display: block; flex: none; height: auto; aspect-ratio: 1 / 1.41421356; padding: 0; background: #ececea; }
-.home-work-grid .project-tile .project-card-cover::before { display: none; }
 .home-work-grid .project-tile .project-card-tech { position: absolute; left: 12px; bottom: 10px; color: #fff; font-size: clamp(28px, 3.4vw, 48px); }
 .home-work-grid .project-card-link:hover .project-tile { border-color: var(--accent); transform: none; box-shadow: none; }
-.home-work-grid .project-card-link:hover .card-title { color: var(--accent); }
 
 /* Engineering 一覧の制作物カード */
 .project-card-grid { gap: 16px; }
 .project-card-grid .project-card { height: 100%; padding: 14px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--paper); box-shadow: none; transition: border-color .15s ease; }
 .project-card-link:hover .project-card { transform: none; box-shadow: none; }
 .project-card-grid .project-card-link:hover .project-card { border-color: var(--accent); }
-.project-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.project-card-head h3 { margin: 0; font-size: 20px; font-weight: 400; letter-spacing: 0; }
-.project-card-grid .project-card-index { position: static; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
-.project-card-grid .project-card-cover { height: auto; aspect-ratio: 16 / 10; padding: 0; background: #ececea; }
-.project-card-grid .project-card-cover-image::before { display: none; }
-.project-card-grid .project-card-content { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid var(--ink); }
 .project-card-grid .project-card-meta { justify-content: flex-start; gap: 14px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
-.project-card-grid .project-card-content > p { min-height: 0; margin: 10px 0 14px; color: var(--ink); font-size: 14px; line-height: 1.8; }
 .project-card-more { display: block; margin-top: 14px; font-size: 13px; }
 .project-card-link:hover .project-card-more { color: var(--accent); }
 
@@ -158,8 +143,6 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 .contour-bare-readout, .home-hero-hint { position: absolute; bottom: 6px; margin: 0; color: var(--muted); font-family: var(--mono); font-size: 10px; pointer-events: none; font-variant-numeric: tabular-nums; white-space: pre; }
 .contour-bare-readout { right: 0; }
 .home-hero-hint { left: 0; }
-.home-hero-caption { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--ink); color: var(--muted); font-size: 12px; line-height: 1.8; }
-.home-hero-caption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- トップ: 一覧 ---------- */
 .home-feed-heading { align-items: baseline; margin: 44px 0 12px; padding: 0; border: 0; }
@@ -253,6 +236,10 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 .lab-controls { border-top: 1px solid var(--ink); }
 .lab-readout { font-family: var(--mono); letter-spacing: 0; }
 .lab-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+/* Scratch: 縦横比で高さを決め、スマホのアドレスバー伸縮でキャンバス（とこすった跡）がリセットされないようにする */
+.lab-canvas.lab-canvas-scratch { height: auto; aspect-ratio: 3 / 2; max-height: 680px; min-height: 0; background: #ececea; cursor: none; }
+.lab-hint { color: var(--muted); font-family: var(--mono); font-size: 10px; }
+@media (hover: none) { .lab-canvas.lab-canvas-scratch { aspect-ratio: 4 / 3; } }
 .lab-experiment-notes { border-top: 1px solid var(--ink); }
 .lab-experiment-notes h2 { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: 0; color: var(--accent); }
 .lab-experiment-notes ul { color: var(--ink); }
@@ -262,7 +249,6 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 /* ---------- フッター ---------- */
 .site-footer { margin-top: 24px; padding-top: 32px; padding-bottom: 24px; border-top: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
 .footer-top { padding-bottom: 32px; }
-.footer-kicker { color: var(--accent); font-family: var(--mono); font-weight: 400; }
 .footer-profile h2 { font-weight: 400; letter-spacing: -.02em; }
 .footer-profile > p:last-child { color: var(--muted); }
 .footer-bottom { border-top: 1px solid var(--ink); color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
@@ -281,14 +267,11 @@ html[data-intro="play"] .intro { background: var(--paper); }
 
   .photo-card, .home-work-grid .photo-card, .photo-rail .photo-card, .home-work-grid .project-tile { padding: 6px; border-radius: var(--r); }
   .home-work-grid > .project-card-link, .home-work-grid .photo-card, .photo-rail .photo-card { margin-bottom: 8px; }
-  .card-title { margin-bottom: 6px; font-size: 11px; }
-  .card-caption { margin-top: 6px; padding-top: 5px; font-size: 8px; }
 
   .home-hero { padding: 12px; }
   .home-hero-head { flex-direction: column; gap: 6px; }
   .home-hero-head h1 { font-size: 38px; }
   .home-hero-stage { height: 46vh; min-height: 280px; }
-  .home-hero-caption { font-size: 11px; }
   .home-feed-heading { margin-top: 32px; }
   .home-feed-heading > span { position: static; font-size: 10px; }
   .home-filter-tab { padding: 6px 10px; font-size: 12px; }
@@ -300,36 +283,12 @@ html[data-intro="play"] .intro { background: var(--paper); }
 /* ---------- 細部 ---------- */
 .scroll-progress { background: transparent; }
 .scroll-progress span { background: var(--accent); }
-/* フッター: 左にプロフィールとSNS、右にランダムな写真 */
+/* フッター: プロフィールとSNS */
 .footer-top { align-items: stretch; }
 .footer-profile { justify-self: start; width: 100%; max-width: 460px; }
-.footer-photo { justify-self: end; width: 100%; max-width: 520px; margin: 0; }
-.footer-photo-frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--ink); border-radius: var(--r); background: #ececea; }
-.footer-photo-frame a { position: absolute; inset: 0; display: block; }
-.footer-photo-frame img { object-fit: cover; transition: transform .4s; }
-.footer-photo-frame a:hover img { transform: scale(1.02); }
-.footer-photo figcaption { margin-top: 8px; color: var(--muted); font-family: var(--mono); font-size: 10px; }
-@media (max-width: 640px) {
-  .footer-photo { justify-self: start; max-width: none; }
-}
 
 /* ---------- トップの制作/記事カード（v2: 画像が見切れない形） ---------- */
-.home-work-grid .project-tile-body { display: flex; flex-direction: column; aspect-ratio: 1 / 1.41421356; overflow: hidden; }
-.project-tile-image { position: relative; flex: none; aspect-ratio: 3 / 2; overflow: hidden; background: #ececea; }
-.project-tile-image img { object-fit: contain; }
-.project-tile-image .project-card-tech { position: absolute; left: 12px; bottom: 10px; color: var(--ink); font-size: clamp(28px, 3.4vw, 48px); }
-.project-tile-text { display: flex; flex: 1; flex-direction: column; min-height: 0; padding-top: 14px; }
-.project-tile-kind { margin: 0; color: var(--accent); font-family: var(--mono); font-size: 10px; }
-.project-tile-text h3 { margin: 8px 0 8px; font-size: clamp(22px, 2.4vw, 34px); font-weight: 400; letter-spacing: -.02em; line-height: 1.25; }
-.project-tile-summary { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
-.project-tile-more { margin-top: auto; font-size: 13px; }
-.home-work-grid .project-card-link:hover .project-tile-more, .home-work-grid .project-card-link:hover h3 { color: var(--accent); }
-
-/* Works 一覧のカードも画像を見切らない */
-.project-card-grid .project-card-cover { aspect-ratio: 3 / 2; }
-.project-card-grid .project-card-cover img { object-fit: contain; }
-
-/* ---------- About: できること ---------- */
+.home-work-grid .project-card-link:hover h3 { color: var(--accent); }
 
 /* ---------- Photography: 地図の枠を地図に合わせる ---------- */
 .photo-map-layout-japan { grid-template-columns: max-content minmax(0, 1fr); }
@@ -362,13 +321,6 @@ html[data-intro="play"] .intro { background: var(--paper); }
   .photo-map-panel { padding: 4px 14px 14px; }
   .photo-map-layout-japan { grid-template-columns: minmax(0, 1fr); }
   .photo-map-layout-japan .photo-map-stage { justify-self: center; }
-}
-@media (max-width: 640px) {
-  .project-tile-text { padding-top: 8px; }
-  .project-tile-kind { font-size: 8px; }
-  .project-tile-text h3 { margin: 4px 0; font-size: 15px; }
-  .project-tile-summary { font-size: 11px; line-height: 1.6; }
-  .project-tile-more { font-size: 10px; }
 }
 
 /* =====================================================================
@@ -416,20 +368,15 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 
 /* ---------- フィールドノートの見出し ---------- */
 .section-heading { border-bottom: 0; padding-bottom: 0; }
-.section-note { margin: 0 0 6px; color: var(--accent); font-family: var(--mono); font-size: 11px; }
 .contour-rule { display: block; width: 100%; height: 34px; margin-top: clamp(24px, 3vw, 40px); }
 .contour-rule path { fill: none; stroke: var(--ink); stroke-width: .8px; opacity: .4; }
 .contour-rule path.is-index { stroke-width: 1.3px; opacity: .9; }
-
-/* 制作/記事カード */
-.home-work-grid .project-tile .project-tile-image { background: #ececea; }
 
 /* 写真の詳細: 座標（市区町村の代表点） */
 .photo-detail-coord { font-family: var(--mono); }
 .photo-detail-coord small { display: block; color: var(--muted); font-size: 10px; }
 
 /* ---------- ヒーロー: 図番号と手書きの注記 ---------- */
-.home-hero-label { position: absolute; top: 0; left: 0; z-index: 1; margin: 0; padding: 2px 8px 2px 0; background: var(--paper); color: var(--accent); font-family: var(--mono); font-size: 10px; }
 .home-hero-hint { display: flex; align-items: flex-end; gap: 4px; color: var(--accent); font-family: var(--font); font-size: 13px; white-space: nowrap; }
 .home-hero-hint svg { width: 48px; height: 24px; transform: scaleX(-1) rotate(-8deg); }
 .home-hero-hint path { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -666,11 +613,6 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 .profile-contour-stack > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--hair); }
 .profile-contour-stack dt { color: var(--muted); font-size: 12px; }
 .profile-contour-stack dd { margin: 0; font-family: var(--mono); font-size: 13px; }
-
-.profile-contour-legend { position: absolute; left: 10px; bottom: 8px; padding: 2px 6px; background: var(--paper); color: var(--muted); font-family: var(--mono); font-size: 10px; font-variant-numeric: tabular-nums; pointer-events: none; }
-.profile-contour-stage[data-mode="hometown"] .profile-contour-legend { color: var(--accent); }
-.profile-contour-back { margin-left: 12px; color: var(--muted); font-style: normal; }
-.profile-contour-back::before { content: "← "; }
 
 @media (max-width: 640px) {
   .profile-contour-stage { height: 500px; }
