@@ -36,4 +36,17 @@ export const experiments: Experiment[] = [
     tags: ["Canvas 2D", "Image Processing", "Interaction"],
     date: "2026.12",
   },
+  {
+    slug: "scratch",
+    title: "Scratch",
+    summary: "写真をこすると、その下から次の写真が現れる。広く削ると次の写真に入れ替わる。",
+    notes: [
+      "表示中の写真と次の写真を Canvas に切り抜いて用意し、重ねて描いている",
+      "こすった量をマス目ごとに記録し、次の写真を透かすマスクに変換",
+      "マスクは小さな画像として作り、拡大時の補間で縁をやわらかくぼかしている",
+      "次の写真が見えている面積が35%を超えると、フェードしながら次の写真に切り替わる",
+    ],
+    tags: ["Canvas 2D", "Image Processing", "Pointer Events"],
+    date: "2026.12",
+  },
 ];

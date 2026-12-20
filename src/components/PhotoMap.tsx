@@ -213,7 +213,6 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
     [viewId, photos, view.clusterDistance, clusterZoom, view.labelBy],
   );
 
-  const placedCount = photos.filter((photo) => photo.place).length;
   const outsideCount = photos.filter(
     (photo) => photo.place && !isInside(viewId, photo.place.lat, photo.place.lon),
   ).length;
@@ -548,9 +547,6 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
             </>
           ) : (
             <>
-              <p className="photo-map-panel-meta">
-                {placedCount} / {photos.length}枚の撮影地を登録済み
-              </p>
               <p className="photo-map-mobile-hint">ピンをタップすると写真が表示されます</p>
               <ol className="photo-map-list">
                 {clusters.map((cluster) => (

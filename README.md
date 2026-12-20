@@ -37,12 +37,27 @@ GitHub Pages向けの静的出力を確認する場合:
 GITHUB_PAGES=true npm run build
 ```
 
+push 前のチェック（CI でも同じものを実行し、失敗するとデプロイされません）:
+
+```bash
+npm run lint
+npm run typecheck
+```
+
 ## データ生成
 
 ```bash
-npm run photos:exif   # 元JPG（既定: ~/Pictures/書き出し_local）から撮影日・機材を src/data/photoExif.json に書き出す。GPSは出力しない
-npm run map:dots      # 撮影地マップのドット地図を src/data/mapDots.json に書き出す
+npm run photos:import -- <JPG...>  # 元JPGを長辺1620pxのWebPに変換し、写真の縦横サイズを src/data/photoSizes.json に書き出す。EXIF・GPSは残さない
+npm run photos:exif                # 元JPG（既定: ~/Pictures/書き出し_local）から撮影日・機材を src/data/photoExif.json に書き出す。GPSは出力しない
+npm run map:dots                   # 撮影地マップのドット地図を src/data/mapDots.json に書き出す
 ```
+
+## 写真を追加する
+
+1. `npm run photos:import -- ~/Pictures/書き出し_local/<ファイル名>.jpg` で WebP を `public/images/photography/` に作る（縦位置・横位置は画像サイズから自動で判定）
+2. `npm run photos:exif` で撮影日・機材を更新する
+3. `src/data/photographs.ts` の `photoAssets` に `[元のファイル名, 説明文]` を足す
+4. 撮影地をマップに出す場合は、`src/data/photoPlaces.ts` の `photoPlaceIds` にファイル名と撮影地を紐づける
 
 ## 主なディレクトリ
 
