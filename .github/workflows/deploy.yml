@@ -26,8 +26,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # 依存パッケージのインストール時スクリプト（postinstall など）は実行しない。
+      # ビルドに必要なものはなく、乗っ取られたパッケージがここで任意のコードを動かすのを防ぐため
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Lint
         run: npm run lint
       - name: Type check

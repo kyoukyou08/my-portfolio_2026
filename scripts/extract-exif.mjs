@@ -1,16 +1,19 @@
 // 書き出し済みの元JPGからEXIFを読み取り、src/data/photoExif.json を生成する。
-// 実行: npm run photos:exif [-- <元JPGのディレクトリ>]
-// 既定のディレクトリ: ~/Pictures/書き出し_local
+// 実行: npm run photos:exif -- <元JPGのディレクトリ>（または環境変数 PHOTO_SOURCE_DIR で指定）
+// 手元のフォルダ構成をリポジトリに残さないよう、既定のパスは持たない。
 // 位置情報（GPS）は生活圏の特定につながるため出力しない。撮影地は src/data/photoPlaces.ts で手動管理する。
 // 撮影日も、撮影地と組み合わせると行動の時期が分かるため年月（YYYY-MM）までにする。
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import exifr from "exifr";
 
-const sourceDir = process.argv[2] ?? join(homedir(), "Pictures", "書き出し_local");
+const sourceDir = process.argv[2] ?? process.env.PHOTO_SOURCE_DIR;
+if (!sourceDir || !existsSync(sourceDir)) {
+  console.error("元JPGのディレクトリを指定してください: npm run photos:exif -- <ディレクトリ>（または PHOTO_SOURCE_DIR）");
+  process.exit(1);
+}
 
 const CAMERA_NAMES = {
   "NIKON Z fc": "Nikon Z fc",

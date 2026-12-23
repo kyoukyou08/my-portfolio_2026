@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createNoise3D, fitCanvas, prefersReducedMotion } from "@/components/lab/canvas";
+import { traceContours } from "@/lib/contour";
 
 const CELL = 7;
 const NOISE_SCALE = 1 / 190;
@@ -10,12 +11,6 @@ const CURSOR_PEAK = { height: 0.32, radius: 95 };
 const MAX_PEAKS = 12;
 
 type Peak = { x: number; y: number; height: number; radius: number };
-
-// マーチングスクエア: 4隅の状態(左上8 右上4 右下2 左下1) → 結ぶ辺(0上 1右 2下 3左)
-const SEGMENTS: number[][][] = [
-  [], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[0, 1], [3, 2]], [[0, 2]], [[0, 3]],
-  [[0, 3]], [[0, 2]], [[0, 3], [2, 1]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], [],
-];
 
 type Props = {
   /** false にすると操作パネルを出さず、キャンバスと標高の読み取り値だけにする（トップのヒーロー用） */
@@ -53,8 +48,13 @@ export default function ContourField({ controls = true }: Props) {
     let time = 0;
     let last = performance.now();
     let frame = 0;
+    let visible = true;
+    /** 前回描いたときから地形が変わったか。止まっているときは描き直さない */
+    let dirty = true;
+    let drawnLevels = 0;
 
     const resize = () => {
+      dirty = true;
       size = fitCanvas(canvas);
       cols = Math.ceil(size.width / CELL) + 1;
       rows = Math.ceil(size.height / CELL) + 1;
@@ -89,43 +89,7 @@ export default function ContourField({ controls = true }: Props) {
 
       ctx.clearRect(0, 0, width, height);
       const levelCount = levelsRef.current;
-      const thin = new Path2D();
-      const index = new Path2D();
-      const summit = new Path2D();
-
-      for (let k = 1; k < levelCount; k += 1) {
-        const threshold = k / levelCount;
-        const path = k === levelCount - 1 ? summit : k % 5 === 0 ? index : thin;
-
-        for (let j = 0; j < rows - 1; j += 1) {
-          for (let i = 0; i < cols - 1; i += 1) {
-            const a = field[j * cols + i];
-            const b = field[j * cols + i + 1];
-            const c = field[(j + 1) * cols + i + 1];
-            const d = field[(j + 1) * cols + i];
-            const state = (a > threshold ? 8 : 0) | (b > threshold ? 4 : 0) | (c > threshold ? 2 : 0) | (d > threshold ? 1 : 0);
-            if (state === 0 || state === 15) continue;
-
-            const x = i * CELL;
-            const y = j * CELL;
-            const edgePoint = (edge: number): [number, number] => {
-              switch (edge) {
-                case 0: return [x + ((threshold - a) / (b - a)) * CELL, y];
-                case 1: return [x + CELL, y + ((threshold - b) / (c - b)) * CELL];
-                case 2: return [x + ((threshold - d) / (c - d)) * CELL, y + CELL];
-                default: return [x, y + ((threshold - a) / (d - a)) * CELL];
-              }
-            };
-
-            for (const [from, to] of SEGMENTS[state]) {
-              const [x1, y1] = edgePoint(from);
-              const [x2, y2] = edgePoint(to);
-              path.moveTo(x1, y1);
-              path.lineTo(x2, y2);
-            }
-          }
-        }
-      }
+      const { thin, indexLines, summit } = traceContours(field, cols, rows, CELL, levelCount);
 
       ctx.lineCap = "round";
       ctx.strokeStyle = "#a7a39a";
@@ -133,7 +97,7 @@ export default function ContourField({ controls = true }: Props) {
       ctx.stroke(thin);
       ctx.strokeStyle = "#2b2a28";
       ctx.lineWidth = 1.4;
-      ctx.stroke(index);
+      ctx.stroke(indexLines);
       ctx.strokeStyle = "#ec524b";
       ctx.lineWidth = 1.6;
       ctx.stroke(summit);
@@ -147,22 +111,43 @@ export default function ContourField({ controls = true }: Props) {
     };
 
     const tick = (now: number) => {
+      // 画面外では描かず、ループごと止める（戻ってきたら IntersectionObserver が再開する）
+      if (!visible) {
+        frame = 0;
+        return;
+      }
       const delta = Math.min(now - last, 64);
       last = now;
-      if (playingRef.current) time += delta * TIME_SPEED;
+      const playing = playingRef.current;
+      if (playing) time += delta * TIME_SPEED;
 
+      const { x, y, strength } = pointer;
       pointer.x += (pointer.targetX - pointer.x) * 0.12;
       pointer.y += (pointer.targetY - pointer.y) * 0.12;
       pointer.strength += ((pointer.inside ? 1 : 0) - pointer.strength) * 0.06;
       for (let p = peaks.length - 1; p >= 0; p -= 1) {
-        if (playingRef.current) peaks[p].height *= 0.9985;
+        if (playing) peaks[p].height *= 0.9985;
         if (peaks[p].height < 0.02) peaks.splice(p, 1);
       }
 
-      draw();
+      const pointerMoved = Math.abs(pointer.x - x) + Math.abs(pointer.y - y) > 0.05 || Math.abs(pointer.strength - strength) > 0.0005;
+      if (dirty || playing || pointerMoved || drawnLevels !== levelsRef.current) {
+        draw();
+        dirty = false;
+        drawnLevels = levelsRef.current;
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && frame === 0) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    });
+    visibility.observe(canvas);
 
     const toLocal = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -185,6 +170,7 @@ export default function ContourField({ controls = true }: Props) {
       const { x, y } = toLocal(event);
       peaks.push({ x, y, height: 0.38, radius: 60 + Math.random() * 60 });
       if (peaks.length > MAX_PEAKS) peaks.shift();
+      dirty = true;
     };
 
     const observer = new ResizeObserver(resize);
@@ -196,6 +182,7 @@ export default function ContourField({ controls = true }: Props) {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      visibility.disconnect();
       canvas.removeEventListener("pointermove", handleMove);
       canvas.removeEventListener("pointerleave", handleLeave);
       canvas.removeEventListener("pointerdown", handleDown);

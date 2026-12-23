@@ -1,4 +1,4 @@
-# Kyosuke Tazawa — Portfolio
+# Portfolio
 
 エンジニア／フォトグラファーとしての制作物とプロフィールをまとめた、Next.js製のポートフォリオです。
 
@@ -48,14 +48,14 @@ npm run typecheck
 
 ```bash
 npm run photos:import -- <JPG...>  # 元JPGを長辺1620pxのWebPに変換し、写真の縦横サイズを src/data/photoSizes.json に書き出す。EXIF・GPSは残さない
-npm run photos:exif                # 元JPG（既定: ~/Pictures/書き出し_local）から撮影日・機材を src/data/photoExif.json に書き出す。GPSは出力しない
+npm run photos:exif -- <DIR>       # 元JPGのフォルダ（または環境変数 PHOTO_SOURCE_DIR）から撮影日・機材を src/data/photoExif.json に書き出す。GPSは出力しない
 npm run map:dots                   # 撮影地マップのドット地図を src/data/mapDots.json に書き出す
 ```
 
 ## 写真を追加する
 
-1. `npm run photos:import -- ~/Pictures/書き出し_local/<ファイル名>.jpg` で WebP を `public/images/photography/` に作る（縦位置・横位置は画像サイズから自動で判定）
-2. `npm run photos:exif` で撮影日・機材を更新する
+1. `npm run photos:import -- <元JPGのフォルダ>/<ファイル名>.jpg` で WebP を `public/images/photography/` に作る（縦位置・横位置は画像サイズから自動で判定）
+2. `npm run photos:exif -- <元JPGのフォルダ>` で撮影日・機材を更新する
 3. `src/data/photographs.ts` の `photoAssets` に `[元のファイル名, 説明文]` を足す
 4. 撮影地をマップに出す場合は、`src/data/photoPlaces.ts` の `photoPlaceIds` にファイル名と撮影地を紐づける
 
@@ -66,6 +66,7 @@ npm run map:dots                   # 撮影地マップのドット地図を src
 - `src/app/projects/portfolio/` — ポートフォリオの制作記録
 - `src/app/lab/` — 技術とデザインの実験作品（一覧は `src/data/experiments.ts`）
 - `src/components/` — UIコンポーネント
+- `src/lib/` — 共通処理（等高線の描画、シード付き乱数、手描き風の線、パス）
 - `src/data/` — プロジェクト、写真・撮影情報、スキルのデータ
 - `src/data/photoPlaces.ts` — 写真の撮影地（市区町村単位）
 - `scripts/` — データ生成スクリプト
