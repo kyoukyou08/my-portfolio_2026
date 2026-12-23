@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createNoise3D, fitCanvas, prefersReducedMotion } from "@/components/lab/canvas";
+import { traceContours } from "@/lib/contour";
 import { buildDistanceGrid, polygonDistance, roundedRectDistance, type DistanceGrid, type Point, type Rect } from "@/lib/sdf";
 import { skillGroups } from "@/data/skills";
 import osakaOutline from "@/data/osakaOutline.json";
@@ -58,12 +59,6 @@ const PANEL_ROWS: Record<Panel, { title: string; items: string[] }[]> = {
 
 /** 出身地のピンを立てる位置（大阪府庁付近。写真マップの「大阪府」と同じ代表点） */
 const OSAKA_PREF = { lon: 135.52, lat: 34.686 };
-
-// マーチングスクエア: 4隅の状態(左上8 右上4 右下2 左下1) → 結ぶ辺(0上 1右 2下 3左)
-const SEGMENTS: number[][][] = [
-  [], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[0, 1], [3, 2]], [[0, 2]], [[0, 3]],
-  [[0, 3]], [[0, 2]], [[0, 3], [2, 1]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], [],
-];
 
 type Shape = {
   /** basin: 内側が低い空白（縁が最下段の等高線） / summit: 内側が高い頂上（縁が最上段の等高線） */
@@ -408,41 +403,7 @@ export default function ProfileContour() {
       }
 
       ctx.clearRect(0, 0, width, height);
-      const thin = new Path2D();
-      const indexLines = new Path2D();
-      const summit = new Path2D();
-
-      for (let k = 1; k < LEVELS; k += 1) {
-        const threshold = k / LEVELS;
-        const path = k === LEVELS - 1 ? summit : k % 5 === 0 ? indexLines : thin;
-        for (let j = 0; j < rows - 1; j += 1) {
-          for (let i = 0; i < cols - 1; i += 1) {
-            const a = field[j * cols + i];
-            const b = field[j * cols + i + 1];
-            const c = field[(j + 1) * cols + i + 1];
-            const d = field[(j + 1) * cols + i];
-            const state = (a > threshold ? 8 : 0) | (b > threshold ? 4 : 0) | (c > threshold ? 2 : 0) | (d > threshold ? 1 : 0);
-            if (state === 0 || state === 15) continue;
-
-            const x = i * CELL;
-            const y = j * CELL;
-            const edgePoint = (edge: number): [number, number] => {
-              switch (edge) {
-                case 0: return [x + ((threshold - a) / (b - a)) * CELL, y];
-                case 1: return [x + CELL, y + ((threshold - b) / (c - b)) * CELL];
-                case 2: return [x + ((threshold - d) / (c - d)) * CELL, y + CELL];
-                default: return [x, y + ((threshold - a) / (d - a)) * CELL];
-              }
-            };
-            for (const [from, to] of SEGMENTS[state]) {
-              const [x1, y1] = edgePoint(from);
-              const [x2, y2] = edgePoint(to);
-              path.moveTo(x1, y1);
-              path.lineTo(x2, y2);
-            }
-          }
-        }
-      }
+      const { thin, indexLines, summit } = traceContours(field, cols, rows, CELL, LEVELS);
 
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
@@ -473,10 +434,14 @@ export default function ProfileContour() {
 
     let wasPinned = false;
     const tick = (now: number) => {
+      // 画面外では描かず、ループごと止める（戻ってきたら IntersectionObserver が再開する）
+      if (!visible) {
+        frame = 0;
+        return;
+      }
       const delta = Math.min(now - last, 64);
       last = now;
       frame = requestAnimationFrame(tick);
-      if (!visible) return;
 
       if (!reduced) {
         time += delta * TIME_SPEED;
@@ -505,6 +470,10 @@ export default function ProfileContour() {
     for (const [, element] of panels) resizeObserver.observe(element!);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && frame === 0) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
     });
     intersectionObserver.observe(stage);
 
