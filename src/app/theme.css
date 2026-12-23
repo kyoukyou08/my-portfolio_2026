@@ -609,10 +609,40 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
   .profile-contour-panel { left: auto; right: 48px; width: min(400px, 46%); translate: 0 -50%; }
 }
-.profile-contour-stack { margin: 0; border-top: 1px solid var(--ink); }
+.profile-contour-stack { margin: 0; border-top: 1px solid var(--ink); transition: opacity .2s; }
 .profile-contour-stack > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--hair); }
 .profile-contour-stack dt { color: var(--muted); font-size: 12px; }
 .profile-contour-stack dd { margin: 0; font-family: var(--mono); font-size: 13px; }
+
+/* エンジニアから戻るとき: 表を消し、同じ場所にターミナル風に「$ exit」を打ち込む */
+.profile-contour-exit { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .4em; margin: 0; color: var(--ink); font-family: var(--mono); font-size: clamp(48px, 7vw, 80px); font-weight: 500; letter-spacing: -.03em; line-height: 1; opacity: 0; pointer-events: none; }
+.profile-contour-exit-prompt { color: var(--accent); }
+.profile-contour-exit-caret { display: inline-block; width: .5em; height: .9em; margin-left: -.3em; background: var(--accent); animation: profile-caret .8s steps(1) infinite; }
+@keyframes profile-caret { 50% { opacity: 0; } }
+.profile-contour-panel[data-exiting] .profile-contour-stack { opacity: 0; }
+.profile-contour-panel[data-exiting] .profile-contour-exit { opacity: 1; }
+
+/* 写真から戻るとき: 詳細の枠（等高線の空白）の中で、半押しで AF 枠が合焦し、絞り羽根が回りながら閉じて開く。
+   羽根の動きは ShutterIris、時間は SHUTTER_TIMING と揃える */
+.profile-contour-shutter { position: absolute; inset: -28px; overflow: hidden; border-radius: 28px; pointer-events: none; }
+.profile-contour-iris { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.profile-contour-iris path { fill: #1c1b19; stroke: #5a5751; stroke-width: 1; stroke-linejoin: round; }
+/* AF 枠: 四隅のかぎ括弧が少し大きい位置から寄って合い、合焦の合図で2回点滅する。シャッターが切れたら消える */
+.profile-contour-af { position: absolute; inset: 12px; animation: profile-af .52s both; }
+.profile-contour-af i { position: absolute; width: 18px; height: 18px; border: 0 solid var(--accent); }
+.profile-contour-af i:nth-child(1) { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.profile-contour-af i:nth-child(2) { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.profile-contour-af i:nth-child(3) { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.profile-contour-af i:nth-child(4) { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+@keyframes profile-af {
+  0% { opacity: 0; scale: 1.08; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  30% { opacity: 1; scale: 1; }
+  45% { opacity: .15; }
+  55% { opacity: 1; }
+  65% { opacity: .15; }
+  75%, 85% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 1; }
+}
 
 @media (max-width: 640px) {
   .profile-contour-stage { height: 500px; }

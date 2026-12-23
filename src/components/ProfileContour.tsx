@@ -5,6 +5,7 @@ import { createNoise3D, fitCanvas, prefersReducedMotion } from "@/components/lab
 import { buildDistanceGrid, polygonDistance, roundedRectDistance, type DistanceGrid, type Point, type Rect } from "@/lib/sdf";
 import { skillGroups } from "@/data/skills";
 import osakaOutline from "@/data/osakaOutline.json";
+import ShutterIris, { SHUTTER_TOTAL } from "@/components/ShutterIris";
 
 type Mode = "hometown" | "job" | "photo";
 /** 文字を並べるパネルを持つモード（等高線が角丸矩形に退いて余白ができる） */
@@ -42,10 +43,15 @@ const EASE = 0.045;
 const PANEL_PADDING = 28;
 
 /** パネルに並べる中身（dt / dd の行） */
+/** エンジニアのパネルから戻るときに打ち込む言葉と、1文字ごとの間隔・打ち終えてから戻るまで(ms) */
+const EXIT = { word: "exit", lead: 140, char: 95, hold: 420 };
+/** 写真のパネルから戻るとき、シャッターを切り終えてから地形を戻すまで(ms) */
+const SHUTTER_AFTER = 90;
+
 const PANEL_ROWS: Record<Panel, { title: string; items: string[] }[]> = {
   job: skillGroups,
   photo: [
-    { title: "機材", items: ["Nikon Z5II", "Z fc", "Z8"] },
+    { title: "機材", items: ["Nikon zfc", "z5ii", "z8"] },
     { title: "編集", items: ["Lightroom", "Photoshop"] },
   ],
 };
@@ -103,6 +109,13 @@ export default function ProfileContour() {
   const [pinned, setPinned] = useState<Mode | null>(null);
   const [hoverChip, setHoverChip] = useState<Mode | null>(null);
   const [canHover, setCanHover] = useState(false);
+  /** 戻る演出の途中（この間はもう一度押しても受け付けない） */
+  const [closing, setClosing] = useState(false);
+  /** エンジニアから戻るとき「exit」を何文字まで打ったか。null は非表示 */
+  const [exitTyped, setExitTyped] = useState<number | null>(null);
+  /** 写真から戻るたびに増やし、シャッターを切り直す */
+  const [shutter, setShutter] = useState(0);
+  const timersRef = useRef<number[]>([]);
   // PC ではカーソルを乗せるだけで先に見せる（押すと固定）
   const active = pinned ?? hoverChip;
   const viewRef = useRef<ViewState>({ active, pinned, hoverChip });
@@ -505,12 +518,47 @@ export default function ProfileContour() {
   const open = (mode: Mode) => (event: React.MouseEvent) => {
     event.stopPropagation();
     setHoverChip(null);
+    setExitTyped(null);
     setPinned(mode);
   };
   const hover = (mode: Mode, on: boolean) => (event: React.PointerEvent) => {
     if (canHover && event.pointerType === "mouse") setHoverChip(on ? mode : null);
   };
-  const close = () => setPinned(null);
+  useEffect(() => () => timersRef.current.forEach((timer) => clearTimeout(timer)), []);
+  const later = (callback: () => void, delay: number) => {
+    timersRef.current.push(window.setTimeout(callback, delay));
+  };
+  const finishClose = () => {
+    setPinned(null);
+    setClosing(false);
+    // パネルが消えきってから「exit」を片付ける
+    later(() => setExitTyped(null), 400);
+  };
+
+  /** 余白のタップ・Esc で戻る。写真はシャッターを切り、エンジニアは「exit」を打ち込んでから戻す */
+  const close = () => {
+    if (!pinned || closing) return;
+    const reduced = prefersReducedMotion();
+    setClosing(true);
+    if (pinned === "photo") {
+      // 詳細を撮るように、パネルの中で AF を合わせてシャッターを切ってから戻す。動きを減らす設定ではすぐ戻す
+      if (reduced) return finishClose();
+      setShutter((count) => count + 1);
+      later(finishClose, SHUTTER_TOTAL + SHUTTER_AFTER);
+    } else if (pinned === "job") {
+      const length = EXIT.word.length;
+      if (reduced) {
+        setExitTyped(length);
+        later(finishClose, EXIT.hold + 300);
+        return;
+      }
+      setExitTyped(0);
+      for (let count = 1; count <= length; count += 1) later(() => setExitTyped(count), EXIT.lead + count * EXIT.char);
+      later(finishClose, EXIT.lead + length * EXIT.char + EXIT.hold);
+    } else {
+      finishClose();
+    }
+  };
 
   // left / top は JS が山頂を選ぶまでの仮の位置（JS が動かなくてもボタンは見える）
   const chips: { mode: Mode; label: string; left: string; top: string }[] = [
@@ -566,6 +614,7 @@ export default function ProfileContour() {
           }}
           className="profile-contour-panel"
           data-panel={panel}
+          data-exiting={panel === "job" && exitTyped !== null ? "true" : undefined}
           aria-hidden={active !== panel}
         >
           <dl className="profile-contour-stack">
@@ -576,9 +625,18 @@ export default function ProfileContour() {
               </div>
             ))}
           </dl>
+          {panel === "photo" && shutter > 0 && (
+            <ShutterIris key={shutter} />
+          )}
+          {panel === "job" && (
+            <p className="profile-contour-exit" aria-hidden="true">
+              <span className="profile-contour-exit-prompt">$</span>
+              <span>{EXIT.word.slice(0, exitTyped ?? 0)}</span>
+              <i className="profile-contour-exit-caret" />
+            </p>
+          )}
         </div>
       ))}
-
     </div>
   );
 }
