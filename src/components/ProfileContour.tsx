@@ -6,11 +6,14 @@ import { buildDistanceGrid, polygonDistance, roundedRectDistance, type DistanceG
 import { skillGroups } from "@/data/skills";
 import osakaOutline from "@/data/osakaOutline.json";
 
-type Mode = "hometown" | "job";
+type Mode = "hometown" | "job" | "photo";
+/** 文字を並べるパネルを持つモード（等高線が角丸矩形に退いて余白ができる） */
+type Panel = "job" | "photo";
 /** chip:* は等高線の中に置いたボタン。地形の頂上として描き、押すと沈む */
 type ShapeKey = Mode | `chip:${Mode}`;
 
-const MODES: Mode[] = ["hometown", "job"];
+const MODES: Mode[] = ["hometown", "job", "photo"];
+const PANELS: Panel[] = ["job", "photo"];
 /** ホバーで先に見せるのは PC サイズ（マウス操作）だけ。スマホ・タブレットはタップで切り替えるボタン。CSS の同名メディアクエリと揃える */
 const PC_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
 const CELL = 7;
@@ -26,7 +29,7 @@ const CHIP = { reach: 48, push: 18, padding: 10 };
 const SWELL = 7;
 /** 頂上を計算する範囲（ボタンの外側 何pxまで） */
 const CHIP_MARGIN = 170;
-/** ボタンを置く山頂探し: 調べる間隔(px)、山頂とみなす近傍の半径(マス)、候補に残す数、2つのボタンの最小間隔(px) */
+/** ボタンを置く山頂探し: 調べる間隔(px)、山頂とみなす近傍の半径(マス)、候補に残す数、ボタン同士の最小間隔(px) */
 const PEAK_STEP = 12;
 const PEAK_RADIUS = 3;
 const PEAK_CANDIDATES = 6;
@@ -35,8 +38,17 @@ const CHIP_GAP = 150;
 const EDGE = { side: 22, bottom: 22 };
 /** 図形が出入りする速さ（1フレームあたりの追従率） */
 const EASE = 0.045;
-/** 職業パネルの文字と等高線の間にとる余白 */
-const JOB_PADDING = 28;
+/** パネルの文字と等高線の間にとる余白 */
+const PANEL_PADDING = 28;
+
+/** パネルに並べる中身（dt / dd の行） */
+const PANEL_ROWS: Record<Panel, { title: string; items: string[] }[]> = {
+  job: skillGroups,
+  photo: [
+    { title: "機材", items: ["Nikon Z5II", "Z fc", "Z8"] },
+    { title: "編集", items: ["Lightroom", "Photoshop"] },
+  ],
+};
 
 /** 出身地のピンを立てる位置（大阪府庁付近。写真マップの「大阪府」と同じ代表点） */
 const OSAKA_PREF = { lon: 135.52, lat: 34.686 };
@@ -78,16 +90,16 @@ function roundedRectPath({ x, y, width, height }: Rect, radius: number) {
 type ViewState = { active: Mode | null; pinned: Mode | null; hoverChip: Mode | null };
 
 /**
- * about の出身地・職業。ボタン自体が等高線の空白として地形に埋め込まれていて、
- * 押すとボタンは地形に沈み、出身地では大阪府の輪郭の空白、職業では技術スタックを置く余白ができる。
+ * about の出身地・エンジニア・写真。ボタン自体が等高線の空白として地形に埋め込まれていて、
+ * 押すとボタンは地形に沈み、出身地では大阪府の輪郭の空白、エンジニア・写真では中身を置く余白ができる。
  * 戻すときはステージの余白をタップする（Esc でも戻る）。
  */
 export default function ProfileContour() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const jobRef = useRef<HTMLDivElement>(null);
+  const panelRefs = useRef<Record<Panel, HTMLDivElement | null>>({ job: null, photo: null });
   const pinRef = useRef<HTMLSpanElement>(null);
-  const chipRefs = useRef<Record<Mode, HTMLButtonElement | null>>({ hometown: null, job: null });
+  const chipRefs = useRef<Record<Mode, HTMLButtonElement | null>>({ hometown: null, job: null, photo: null });
   const [pinned, setPinned] = useState<Mode | null>(null);
   const [hoverChip, setHoverChip] = useState<Mode | null>(null);
   const [canHover, setCanHover] = useState(false);
@@ -125,8 +137,8 @@ export default function ProfileContour() {
   useEffect(() => {
     const stage = stageRef.current;
     const canvas = canvasRef.current;
-    const job = jobRef.current;
-    if (!stage || !canvas || !job) return;
+    const panels = PANELS.map((panel) => [panel, panelRefs.current[panel]] as const);
+    if (!stage || !canvas || panels.some(([, element]) => !element)) return;
 
     const reduced = prefersReducedMotion();
     const accent = getComputedStyle(stage).getPropertyValue("--accent").trim() || "#ec524b";
@@ -135,9 +147,11 @@ export default function ProfileContour() {
     const shapes: Record<ShapeKey, Shape> = {
       hometown: { kind: "basin", grid: null, progress: 0, swell: 0, ...FIGURE },
       job: { kind: "basin", grid: null, progress: 0, swell: 0, ...FIGURE },
+      photo: { kind: "basin", grid: null, progress: 0, swell: 0, ...FIGURE },
       // 0 から始めて、置いた山頂が地形から盛り上がるように現れる
       "chip:hometown": { kind: "summit", grid: null, progress: 0, swell: 0, ...CHIP, phase: 0 },
       "chip:job": { kind: "summit", grid: null, progress: 0, swell: 0, ...CHIP, phase: 2.4 },
+      "chip:photo": { kind: "summit", grid: null, progress: 0, swell: 0, ...CHIP, phase: 4.1 },
     };
     const keys = Object.keys(shapes) as ShapeKey[];
     let size = fitCanvas(canvas);
@@ -145,10 +159,10 @@ export default function ProfileContour() {
     let rows = 0;
     let field = new Float32Array(0);
     let osakaPath = new Path2D();
-    let jobPath = new Path2D();
+    const panelPaths: Record<Panel, Path2D> = { job: new Path2D(), photo: new Path2D() };
     let osakaPolygon: Point[] = [];
     let placedSize = { width: 0, height: 0 };
-    let jobArea: Rect = { x: 0, y: 0, width: 0, height: 0 };
+    let panelAreas: Rect[] = [];
     let time = 0;
     /** 頂上の揺らぎ用の時計（秒） */
     let clock = 0;
@@ -200,15 +214,17 @@ export default function ProfileContour() {
       osakaPath.closePath();
       shapes.hometown.grid = buildDistanceGrid(cols, rows, CELL, (x, y) => polygonDistance(x, y, polygon));
 
-      const jobRect = measure(job, JOB_PADDING);
-      jobArea = jobRect;
-      jobPath = roundedRectPath(jobRect, 28);
-      shapes.job.grid = buildDistanceGrid(cols, rows, CELL, (x, y) => roundedRectDistance(x, y, jobRect, 28));
+      panelAreas = panels.map(([panel, element]) => {
+        const rect = measure(element!, PANEL_PADDING);
+        panelPaths[panel] = roundedRectPath(rect, 28);
+        shapes[panel].grid = buildDistanceGrid(cols, rows, CELL, (x, y) => roundedRectDistance(x, y, rect, 28));
+        return rect;
+      });
 
       for (const mode of MODES) {
         shapes[`chip:${mode}`].grid = { distance: new Float32Array(cols * rows), gx: new Float32Array(cols * rows), gy: new Float32Array(cols * rows) };
       }
-      // ステージの大きさが変わったときだけ置き直す（職業パネルの大きさの変化では動かさない）
+      // ステージの大きさが変わったときだけ置き直す（パネルの大きさの変化では動かさない）
       if (size.width !== placedSize.width || size.height !== placedSize.height) placeChips();
     };
 
@@ -268,8 +284,8 @@ export default function ProfileContour() {
 
     /**
      * ボタンを地形の山頂に置く。今の地形の局所最大を探し、高い候補の中からランダムに選ぶ。
-     * 端を避け、2つのボタンは CHIP_GAP 以上離す。PC ではホバーで先に見せる
-     * 大阪の輪郭・職業パネルの範囲にも置かない（ホバー中のボタンと重ならないように）。
+     * 端を避け、ボタン同士は CHIP_GAP 以上離す。PC ではホバーで先に見せる
+     * 大阪の輪郭・パネルの範囲にも置かない（ホバー中のボタンと重ならないように）。
      * 条件に合う山頂がなければ、条件を満たすランダムな位置にする
      */
     const placeChips = () => {
@@ -284,8 +300,8 @@ export default function ProfileContour() {
         if (x < halfW || x > width - halfW || y < halfH || y > bottom) return false;
         if (!hoverable) return true;
         const clear = chip.offsetWidth / 2 + 40;
-        const inJob = roundedRectDistance(x, y, jobArea, 28) < clear;
-        return !inJob && polygonDistance(x, y, osakaPolygon) > clear + 20;
+        const inPanel = panelAreas.some((area) => roundedRectDistance(x, y, area, 28) < clear);
+        return !inPanel && polygonDistance(x, y, osakaPolygon) > clear + 20;
       };
 
       const cols2 = Math.floor(width / PEAK_STEP) + 1;
@@ -324,7 +340,7 @@ export default function ProfileContour() {
           const y = Math.random() * height;
           if (fits(mode, x, y) && farEnough(x, y)) spot = { x, y, height: 0 };
         }
-        spot ??= { x: width * (mode === "hometown" ? 0.25 : 0.6), y: height * 0.3, height: 0 };
+        spot ??= { x: width * { hometown: 0.2, job: 0.45, photo: 0.7 }[mode], y: height * 0.3, height: 0 };
         taken.push(spot);
 
         const chip = chipRefs.current[mode];
@@ -427,8 +443,8 @@ export default function ProfileContour() {
       ctx.lineWidth = 1.6;
       ctx.stroke(summit);
 
-      // 大阪府の輪郭・職業パネルの枠（どちらも地形の1本目の等高線と重なる）をアクセント色でなぞる
-      for (const [mode, path] of [["hometown", osakaPath], ["job", jobPath]] as const) {
+      // 大阪府の輪郭・パネルの枠（どれも地形の1本目の等高線と重なる）をアクセント色でなぞる
+      for (const [mode, path] of [["hometown", osakaPath], ...PANELS.map((panel) => [panel, panelPaths[panel]] as const)] as const) {
         const outline = shapes[mode].progress ** 3;
         if (outline < 0.01) continue;
         ctx.globalAlpha = outline;
@@ -473,7 +489,7 @@ export default function ProfileContour() {
 
     const resizeObserver = new ResizeObserver(layout);
     resizeObserver.observe(stage);
-    resizeObserver.observe(job);
+    for (const [, element] of panels) resizeObserver.observe(element!);
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
     });
@@ -499,7 +515,8 @@ export default function ProfileContour() {
   // left / top は JS が山頂を選ぶまでの仮の位置（JS が動かなくてもボタンは見える）
   const chips: { mode: Mode; label: string; left: string; top: string }[] = [
     { mode: "hometown", label: "出身地", left: "22%", top: "62%" },
-    { mode: "job", label: "職業", left: "46%", top: "28%" },
+    { mode: "job", label: "エンジニア", left: "46%", top: "28%" },
+    { mode: "photo", label: "写真", left: "72%", top: "56%" },
   ];
 
   return (
@@ -541,17 +558,26 @@ export default function ProfileContour() {
         大阪府
       </span>
 
-      <div ref={jobRef} className="profile-contour-job" aria-hidden={active !== "job"}>
-        <p className="profile-contour-title">エンジニア</p>
-        <dl className="profile-contour-stack">
-          {skillGroups.map((group) => (
-            <div key={group.title}>
-              <dt>{group.title}</dt>
-              <dd>{group.items.join(" / ")}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      {PANELS.map((panel) => (
+        <div
+          key={panel}
+          ref={(element) => {
+            panelRefs.current[panel] = element;
+          }}
+          className="profile-contour-panel"
+          data-panel={panel}
+          aria-hidden={active !== panel}
+        >
+          <dl className="profile-contour-stack">
+            {PANEL_ROWS[panel].map((row) => (
+              <div key={row.title}>
+                <dt>{row.title}</dt>
+                <dd>{row.items.join(" / ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
 
     </div>
   );

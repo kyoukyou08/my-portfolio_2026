@@ -582,7 +582,7 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
   .project-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* about: 出身地・職業と連動する等高線。図形の周りの等高線が退いて空白ができる */
+/* about: 出身地・エンジニア・写真と連動する等高線。図形の周りの等高線が退いて空白ができる */
 /* 等高線の中に置くボタン。地形の頂上として描かれ（縁は頂上の等高線）、文字も頂上と一緒に漂う */
 .profile-contour-controls { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 1; transition: opacity .6s .35s, visibility 0s; }
 /* 初回は少し遅れてフェードインさせ、その間に JS が山頂へ移す（表示そのものは JS に頼らない） */
@@ -602,13 +602,13 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 .profile-contour-pin i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(236, 82, 75, .18); }
 .profile-contour-stage[data-mode="hometown"] .profile-contour-pin { opacity: 1; transition: opacity .5s .5s; }
 
-.profile-contour-job { position: absolute; top: 50%; left: 50%; width: min(400px, calc(100% - 96px)); margin: 0; translate: -50% -50%; opacity: 0; transition: opacity .2s; pointer-events: none; }
-.profile-contour-stage[data-mode="job"] .profile-contour-job { opacity: 1; transition: opacity .5s .35s; }
+.profile-contour-panel { position: absolute; top: 50%; left: 50%; width: min(400px, calc(100% - 96px)); margin: 0; translate: -50% -50%; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.profile-contour-stage[data-mode="job"] .profile-contour-panel[data-panel="job"],
+.profile-contour-stage[data-mode="photo"] .profile-contour-panel[data-panel="photo"] { opacity: 1; transition: opacity .5s .35s; }
 /* PC はホバーで先に見せるので、大阪の輪郭と同じ右側に出し、左側の山頂（ボタン）と重ねない */
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .profile-contour-job { left: auto; right: 48px; width: min(400px, 46%); translate: 0 -50%; }
+  .profile-contour-panel { left: auto; right: 48px; width: min(400px, 46%); translate: 0 -50%; }
 }
-.profile-contour-title { margin: 0 0 16px; font-size: clamp(30px, 4vw, 42px); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
 .profile-contour-stack { margin: 0; border-top: 1px solid var(--ink); }
 .profile-contour-stack > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--hair); }
 .profile-contour-stack dt { color: var(--muted); font-size: 12px; }
@@ -616,7 +616,7 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 
 @media (max-width: 640px) {
   .profile-contour-stage { height: 500px; }
-  .profile-contour-job { width: calc(100% - 64px); }
+  .profile-contour-panel { width: calc(100% - 64px); }
   .profile-contour-stack > div { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; }
   .profile-contour-stack dd { font-size: 12px; }
 }

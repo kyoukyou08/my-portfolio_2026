@@ -1,7 +1,6 @@
 import Reveal from "@/components/Reveal";
 import SocialLinks from "@/components/SocialLinks";
 import SectionHeading from "@/components/SectionHeading";
-import SkillGroups from "@/components/SkillGroups";
 import ProfileContour from "@/components/ProfileContour";
 
 export default function AboutPage() {
@@ -16,18 +15,12 @@ export default function AboutPage() {
       </Reveal>
 
       <Reveal as="section" className="subsection">
-        <h2 className="subsection-title">できること</h2>
-        <SkillGroups />
-      </Reveal>
-
-      <Reveal as="section" className="subsection">
         <h2 className="subsection-title">経歴</h2>
         <div className="timeline">
           <div className="timeline-item">
             <span>2022.4〜2026.3</span>
             <div>
               <h3>大阪公立大学</h3>
-              <p>現代システム科学域 環境社会システム学類</p>
               <p className="career-research">
                 研究テーマ：久米島での海洋深層水利用におけるクリーンセンター排熱利用の提案
               </p>
@@ -44,7 +37,7 @@ export default function AboutPage() {
           <div className="timeline-item">
             <span>2026.4〜現職</span>
             <div>
-              <h3>大手SIer</h3>
+              <h3>IT企業勤務</h3>
               <p>基盤開発業務に従事</p>
             </div>
           </div>
