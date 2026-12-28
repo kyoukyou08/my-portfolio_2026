@@ -569,7 +569,7 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
                 {selectedPhotos.map((photo) => (
                   <li key={photo.slug}>
                     <Link href={`/photography/${photo.slug}/`} aria-label={`${photo.alt}の詳細を見る`}>
-                      {photo.src && <Image src={photo.src} alt="" fill sizes="(max-width: 900px) 33vw, 140px" />}
+                      <Image src={photo.thumb} alt="" fill sizes="(max-width: 900px) 33vw, 140px" />
                     </Link>
                   </li>
                 ))}

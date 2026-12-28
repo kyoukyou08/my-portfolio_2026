@@ -17,14 +17,10 @@ export default function PhotoCard({ photo, index, priority = false }: Props) {
     <article className={`photo-card photo-card-${index % 8} photo-${photo.orientation}`}>
       <Link className="photo-card-link" href={`/photography/${photo.slug}/`} aria-label={`${photo.alt}の詳細を見る`}>
         <div className="photo-frame">
-          {photo.src ? (
-            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 640px) 50vw, (max-width: 900px) 50vw, 33vw" priority={priority} />
-          ) : (
-            <div className={`photo-placeholder tone-${index % 5}`} role="img" aria-label={photo.alt} />
-          )}
+          <Image src={photo.thumb} alt={photo.alt} fill sizes="(max-width: 900px) 50vw, 33vw" priority={priority} />
           {/* マウスを乗せると、鉛筆で写真を丸く囲う */}
           <svg className="pencil-hover" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden="true">
-            <path d={pencilEllipse(index * 7 + 5, 50, height / 2, 42, height * 0.42)} pathLength={1} />
+            <path d={pencilEllipse(index * 7 + 5, 50, height / 2, 42, height * 0.42, 1, 60)} pathLength={1} />
           </svg>
         </div>
       </Link>

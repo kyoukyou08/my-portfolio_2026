@@ -11,9 +11,13 @@ const SOURCE = "https://raw.githubusercontent.com/dataofjapan/land/master/japan.
 const PREF_ID = 27; // 大阪府
 const TOLERANCE = 0.007; // 正規化後の座標での間引き許容誤差
 
-const geojson = process.argv[2]
-  ? JSON.parse(readFileSync(process.argv[2], "utf8"))
-  : await (await fetch(SOURCE)).json();
+const download = async (url) => {
+  const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`${url} の取得に失敗しました（HTTP ${response.status}）`);
+  return response.json();
+};
+
+const geojson = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], "utf8")) : await download(SOURCE);
 
 const osaka = geojson.features.find((feature) => feature.properties.id === PREF_ID);
 if (!osaka) throw new Error("大阪府が見つかりません");

@@ -74,7 +74,7 @@ function GearItem({ gear }: { gear: Gear }) {
           <div className="gear-photos">
             {photos.slice(0, 3).map((photo) => (
               <Link key={photo.slug} href={`/photography/${photo.slug}/`} aria-label={`${photo.alt}の詳細を見る`}>
-                {photo.src && <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 33vw, 240px" />}
+                <Image src={photo.thumb} alt={photo.alt} fill sizes="(max-width: 760px) 33vw, 240px" />
               </Link>
             ))}
           </div>

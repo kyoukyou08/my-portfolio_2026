@@ -11,7 +11,7 @@ const TWIST = 0.9;
  * シャッターを切る流れ(ms)。focus: 半押しで AF 枠が合焦するまで / close: 羽根が閉じきるまで /
  * hold: 閉じたまま / open: 開ききるまで。AF 枠の CSS animation（.profile-contour-af）と揃える
  */
-export const SHUTTER_TIMING = { focus: 420, close: 120, hold: 70, open: 200 };
+const SHUTTER_TIMING = { focus: 420, close: 120, hold: 70, open: 200 };
 export const SHUTTER_TOTAL = SHUTTER_TIMING.focus + SHUTTER_TIMING.close + SHUTTER_TIMING.hold + SHUTTER_TIMING.open;
 
 const easeIn = (t: number) => t * t * t;

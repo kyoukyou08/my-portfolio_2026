@@ -24,6 +24,21 @@ export const metadata: Metadata = {
 // 描画前にイントロを再生するか決める。React の読み込みを待つと一瞬ページが見えてしまうため
 const introScript = `try{if(!sessionStorage.getItem("${INTRO_STORAGE_KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.intro="play"}}catch(e){}`;
 
+/**
+ * GitHub Pages では応答ヘッダーを設定できないので、CSP は meta で指定する。
+ * 静的書き出しの Next.js はページごとにインラインスクリプトを埋め込むため、script の unsafe-inline は外せない。
+ * 外部からの読み込み・外部への送信を止めるのが目的。開発サーバーは eval と WebSocket を使うので本番だけに付ける
+ */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -32,6 +47,7 @@ export default function RootLayout({
   return (
     <html lang="ja" className={`${sans.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        {process.env.NODE_ENV === "production" && <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />}
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body>

@@ -10,7 +10,7 @@ const SOURCE_SLUGS = ["z52_4956", "dsc_6971", "dsc_4676", "dsc_20251021-111006"]
 
 const sources: HalftoneSource[] = SOURCE_SLUGS.flatMap((slug) => {
   const photo = photographs.find((item) => item.slug === slug);
-  return photo?.src && photo.orientation === "landscape" ? [{ slug, alt: photo.alt, src: photo.src }] : [];
+  return photo?.orientation === "landscape" ? [{ slug, alt: photo.alt, src: photo.src }] : [];
 }).map((source, index) => ({ ...source, label: String(index + 1).padStart(2, "0") }));
 
 export default function HalftonePage() {

@@ -1,4 +1,3 @@
-import Reveal from "@/components/Reveal";
 import SocialLinks from "@/components/SocialLinks";
 import SectionHeading from "@/components/SectionHeading";
 import ProfileContour from "@/components/ProfileContour";
@@ -7,14 +6,14 @@ export default function AboutPage() {
   return (
     <div className="page-shell section-wrap about-page">
       <SectionHeading title="たざわきょうすけ" />
-      <Reveal className="about-layout">
+      <div className="about-layout">
         <div className="about-copy">
           <SocialLinks className="about-social-links" />
           <ProfileContour />
         </div>
-      </Reveal>
+      </div>
 
-      <Reveal as="section" className="subsection">
+      <section className="subsection">
         <h2 className="subsection-title">経歴</h2>
         <div className="timeline">
           <div className="timeline-item">
@@ -42,7 +41,7 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </Reveal>
+      </section>
     </div>
   );
 }

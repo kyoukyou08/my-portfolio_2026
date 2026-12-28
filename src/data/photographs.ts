@@ -27,8 +27,10 @@ export type Photograph = {
   comment: string;
   alt: string;
   orientation: "portrait" | "landscape";
-  /** public/ 内の画像パス */
-  src?: string;
+  /** public/ 内の画像パス（長辺 1620px。詳細ページと Lab で使う） */
+  src: string;
+  /** 一覧用に縮小した画像のパス（長辺 960px） */
+  thumb: string;
 };
 
 // 掲載する写真の一覧（[元のファイル名, 説明文]）。写真一覧では毎回シャッフルして表示する。
@@ -185,7 +187,10 @@ const formatSettings = (exif: PhotoExif) => {
 
 export const photographs: Photograph[] = photoAssets.map(([file, alt]) => {
   const webp = file.replace(/\.(jpe?g)$/i, ".webp");
-  const [width = 0, height = 0] = sizeByWebp[webp] ?? [];
+  const size = sizeByWebp[webp];
+  // 画像の置き忘れやファイル名の間違いを、公開後ではなくビルドで見つける
+  if (!size) throw new Error(`photoSizes.json に ${webp} がありません。npm run photos:import を実行してください`);
+  const [width, height] = size;
   const details = photographDetails[file] ?? {};
   const exif = exifByFile[file] ?? {};
   const placeId = photoPlaceIds[file];
@@ -204,5 +209,6 @@ export const photographs: Photograph[] = photoAssets.map(([file, alt]) => {
     alt,
     orientation: height > width ? "portrait" : "landscape",
     src: withBasePath(`/images/photography/${webp}`),
+    thumb: withBasePath(`/images/photography/thumbs/${webp}`),
   };
 });

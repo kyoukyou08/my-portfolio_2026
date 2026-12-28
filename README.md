@@ -47,9 +47,10 @@ npm run typecheck
 ## データ生成
 
 ```bash
-npm run photos:import -- <JPG...>  # 元JPGを長辺1620pxのWebPに変換し、写真の縦横サイズを src/data/photoSizes.json に書き出す。EXIF・GPSは残さない
+npm run photos:import -- <JPG...>  # 元JPGを長辺1620pxのWebPと一覧用の縮小版（長辺960px）に変換し、写真の縦横サイズを src/data/photoSizes.json に書き出す。EXIF・GPSは残さない
 npm run photos:exif -- <DIR>       # 元JPGのフォルダ（または環境変数 PHOTO_SOURCE_DIR）から撮影日・機材を src/data/photoExif.json に書き出す。GPSは出力しない
 npm run map:dots                   # 撮影地マップのドット地図を src/data/mapDots.json に書き出す
+npm run map:osaka                  # about の等高線で使う大阪府の輪郭を src/data/osakaOutline.json に書き出す（元データをダウンロードする）
 ```
 
 ## 写真を追加する

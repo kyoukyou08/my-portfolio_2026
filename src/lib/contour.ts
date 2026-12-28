@@ -40,19 +40,22 @@ export function traceContours(field: Float32Array, cols: number, rows: number, c
         : edge === 2 ? y + cell
           : y + ((threshold - a) / (d - a)) * cell;
 
-  for (let k = 1; k < levels; k += 1) {
-    threshold = k / levels;
-    const path = k === levels - 1 ? paths.summit : k % 5 === 0 ? paths.indexLines : paths.thin;
-    for (let j = 0; j < rows - 1; j += 1) {
-      for (let i = 0; i < cols - 1; i += 1) {
-        a = field[j * cols + i];
-        b = field[j * cols + i + 1];
-        c = field[(j + 1) * cols + i + 1];
-        d = field[(j + 1) * cols + i];
+  for (let j = 0; j < rows - 1; j += 1) {
+    for (let i = 0; i < cols - 1; i += 1) {
+      a = field[j * cols + i];
+      b = field[j * cols + i + 1];
+      c = field[(j + 1) * cols + i + 1];
+      d = field[(j + 1) * cols + i];
+      x = i * cell;
+      y = j * cell;
+      // このマスの高さの範囲にかかる段だけを調べる（ほとんどのマスは0〜1段で済む）
+      const first = Math.max(1, Math.floor(Math.min(a, b, c, d) * levels));
+      const last = Math.min(levels - 1, Math.ceil(Math.max(a, b, c, d) * levels));
+      for (let k = first; k <= last; k += 1) {
+        threshold = k / levels;
         const state = (a > threshold ? 8 : 0) | (b > threshold ? 4 : 0) | (c > threshold ? 2 : 0) | (d > threshold ? 1 : 0);
         if (state === 0 || state === 15) continue;
-        x = i * cell;
-        y = j * cell;
+        const path = k === levels - 1 ? paths.summit : k % 5 === 0 ? paths.indexLines : paths.thin;
         for (const [from, to] of SEGMENTS[state]) {
           path.moveTo(edgeX(from), edgeY(from));
           path.lineTo(edgeX(to), edgeY(to));

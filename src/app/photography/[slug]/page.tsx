@@ -25,17 +25,13 @@ export default async function PhotographDetailPage({ params }: PageProps) {
       <h1 className="sr-only">写真詳細</h1>
       <div className="photo-detail-layout">
         <figure className={`photo-detail-image photo-${photo.orientation}`}>
-          {photo.src ? (
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(max-width: 760px) 100vw, 60vw"
-              priority
-            />
-          ) : (
-            <div className="photo-detail-placeholder" role="img" aria-label={photo.alt} />
-          )}
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(max-width: 760px) 100vw, 60vw"
+            priority
+          />
         </figure>
 
         <div className="photo-detail-content">

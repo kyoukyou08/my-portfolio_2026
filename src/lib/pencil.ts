@@ -12,16 +12,16 @@ export function pencilPath(seed: number, cx: number, cy: number, radius: number)
 
 /**
  * 鉛筆で描いたような楕円（写真や more... を丸く囲うときに使う）。
- * spread は描き始めと描き終わりの線の離れ具合。小さい丸では大きくして、線がくっつかないようにする
+ * spread は描き始めと描き終わりの線の離れ具合。小さい丸では大きくして、線がくっつかないようにする。
+ * steps は線を何分割で描くか。一覧のように何十個も並べるときは減らして、HTML を軽くする
  */
-export function pencilEllipse(seed: number, cx: number, cy: number, rx: number, ry: number, spread = 1) {
+export function pencilEllipse(seed: number, cx: number, cy: number, rx: number, ry: number, spread = 1, steps = 120) {
   const rand = createRandom(seed);
   const start = -Math.PI * 0.6 + (rand() - 0.5) * 0.3;
   const sweep = Math.PI * 2 + 0.45 + rand() * 0.25;
   const p1 = rand() * Math.PI * 2;
   const p2 = rand() * Math.PI * 2;
   const tilt = (rand() - 0.5) * 0.35;
-  const steps = 120;
   let d = "";
   for (let i = 0; i <= steps; i += 1) {
     const s = i / steps;

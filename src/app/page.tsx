@@ -159,7 +159,7 @@ export default function HomePage() {
           const photo = photographs[item.photoIndex];
           return (
             <PhotoCard
-              key={photo.src ?? photo.slug}
+              key={photo.slug}
               photo={photo}
               index={item.photoIndex}
               priority={priorityPhotoIndices.has(item.photoIndex)}

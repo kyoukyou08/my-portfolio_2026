@@ -1,0 +1,22 @@
+# 依存パッケージと GitHub Actions の更新を、週1回まとめて PR で知らせる。
+# メジャー更新は動作確認が要るため、まとめずに1件ずつ出す
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Tokyo
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Tokyo
+    groups:
+      actions:
+        patterns: ["*"]
