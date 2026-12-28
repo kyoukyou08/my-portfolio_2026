@@ -3,7 +3,7 @@ import Link from "next/link";
 import { NO_IMAGE, type Project } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
 import { withBasePath } from "@/lib/paths";
-import { pencilEllipse, pencilPath } from "@/lib/pencil";
+import { pencilEllipse } from "@/lib/pencil";
 
 type Props = {
   project: Project;
@@ -15,7 +15,7 @@ type Props = {
 /** Aboutの「できること」に載せている技術だけを、使用技術として出す */
 const skillNames = skillGroups.flatMap((group) => group.items.map((item) => item.toLowerCase()));
 
-/** 制作/記事カード: 画像・タイトル・年月・カテゴリ・使用技術・more… */
+/** 制作/記事カード: 画像・タイトル・年月・カテゴリ・使用技術・more... */
 export default function ProjectCard({ project, index, variant = "card" }: Props) {
   const techs = project.stack.filter((item) => skillNames.includes(item.toLowerCase()));
   const date = project.date.replace("-", ".");
@@ -24,10 +24,6 @@ export default function ProjectCard({ project, index, variant = "card" }: Props)
     <article className={`project-card${variant === "tile" ? " project-tile" : ""}`} data-index={index}>
       <div className="project-card-image" aria-hidden="true">
         <Image src={withBasePath(project.image ?? NO_IMAGE)} alt="" fill sizes="(max-width: 640px) 50vw, 33vw" />
-        {/* マウスを乗せると、鉛筆で画像を丸く囲う（画像と同じ3:2の座標で描く） */}
-        <svg className="pencil-hover" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d={pencilEllipse(index * 11 + 3, 75, 50, 64, 41)} pathLength={1} />
-        </svg>
       </div>
       <div className="project-card-body">
         <p className="project-card-meta">
@@ -41,12 +37,12 @@ export default function ProjectCard({ project, index, variant = "card" }: Props)
           </ul>
         )}
         {project.href && (
-          // カードの残りの余白いっぱいに、鉛筆の一筆書きの丸を描く
-          <span className="project-card-more">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path d={pencilPath(index * 9 + 4, 50, 50, 45)} pathLength={1} vectorEffect="non-scaling-stroke" />
+          <span className="project-card-more" aria-hidden="true">
+            more...
+            {/* マウスを乗せると、写真と同じ鉛筆の線で文字を丸く囲う */}
+            <svg className="pencil-hover" viewBox="0 0 94 46">
+              <path d={pencilEllipse(index * 7 + 5, 47, 23, 41, 18, 2.4)} pathLength={1} />
             </svg>
-            <span>more…</span>
           </span>
         )}
       </div>

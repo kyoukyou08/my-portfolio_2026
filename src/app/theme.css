@@ -127,8 +127,14 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 .project-card-link:hover .project-card { transform: none; box-shadow: none; }
 .project-card-grid .project-card-link:hover .project-card { border-color: var(--accent); }
 .project-card-grid .project-card-meta { justify-content: flex-start; gap: 14px; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
-.project-card-more { display: block; margin-top: 14px; font-size: 13px; }
-.project-card-link:hover .project-card-more { color: var(--accent); }
+/* 先頭へ戻る: 矢印の枠は SNS のアイコンと同じ大きさ・角丸に揃える */
+.back-to-top { display: inline-flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1; cursor: pointer; transition: color .15s ease; }
+.back-to-top svg { box-sizing: border-box; width: 38px; height: 38px; padding: 10px; border: 1px solid currentColor; border-radius: var(--r); transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.back-to-top path { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.back-to-top:hover { color: var(--accent); }
+.back-to-top:hover svg { border-color: var(--accent); background: var(--accent); color: #fff; }
+.back-to-top:hover path { transform: translateY(-1.5px); }
+.back-to-top:focus-visible { outline: 1px dashed var(--accent); outline-offset: 6px; }
 
 /* ---------- トップ: ヒーロー ---------- */
 .home-feed { padding-top: 16px; }
@@ -252,7 +258,7 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 .footer-top { padding-bottom: 32px; }
 .footer-profile h2 { font-weight: 400; letter-spacing: -.02em; }
 .footer-profile > p:last-child { color: var(--muted); }
-.footer-bottom { border-top: 1px solid var(--ink); color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
+.footer-bottom { align-items: center; border-top: 1px solid var(--ink); color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
 
 /* ---------- ローディング（明るい紙に黒い線） ---------- */
 html[data-intro="play"] .intro { background: var(--paper); }
@@ -380,8 +386,6 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 
 /* ---------- ヒーロー: 図番号と手書きの注記 ---------- */
 .home-hero-hint { display: flex; align-items: flex-end; gap: 4px; color: var(--accent); font-family: var(--font); font-size: 13px; white-space: nowrap; }
-.home-hero-hint svg { width: 48px; height: 24px; transform: scaleX(-1) rotate(-8deg); }
-.home-hero-hint path { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 640px) {
   .wordmark small { display: none; }
@@ -435,9 +439,6 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 .project-card-body h3 { margin: 8px 0 0; font-size: clamp(20px, 2.2vw, 30px); font-weight: 400; letter-spacing: -.02em; line-height: 1.3; }
 .project-card-techs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
 .project-card-techs li { padding: 3px 8px; border: 1px solid var(--hair); color: var(--ink); font-family: var(--mono); font-size: 11px; }
-.project-card .project-card-more,
-.project-card-grid .project-card-more { display: inline-flex; align-items: center; margin-top: auto; padding: 7px 16px; border: 1px solid var(--ink); border-radius: var(--r); color: var(--ink); font-family: var(--mono); font-size: 12px; transition: background .15s, color .15s, border-color .15s; }
-.project-card-link:hover .project-card-more { border-color: var(--accent); background: var(--accent); color: #fff; }
 .project-card-link:hover .project-card-body h3 { color: var(--accent); }
 
 /* ヒーロー: 説明文を外したぶん下の余白を整える */
@@ -450,57 +451,37 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
   .project-card-body h3 { margin-top: 4px; font-size: 14px; }
   .project-card-techs { gap: 3px; margin-top: 6px; }
   .project-card-techs li { padding: 1px 4px; font-size: 8px; }
-  .project-card .project-card-more { padding: 4px 8px; font-size: 9px; }
   .project-card-grid .project-card-body h3 { font-size: 18px; }
   .project-card-grid .project-card-meta { font-size: 10px; }
   .project-card-grid .project-card-techs li { font-size: 10px; padding: 2px 6px; }
-  .project-card-grid .project-card-more { font-size: 11px; padding: 6px 12px; }
 }
 /* ヒーローの注記と数値は、等高線と重ならないよう紙色の下地を敷く */
 .home-hero-hint { padding: 2px 6px; background: var(--paper); }
 
 /* =====================================================================
- * v6: 写真詳細は枠線なし / more… は余白いっぱいの一筆書きの丸
+ * v6: 写真詳細は枠線なし / more… は文字だけで常に表示
  * ===================================================================== */
 .photo-detail-image { border: 0; border-radius: 0; background: none; }
 .photo-detail-image img { padding: 0; }
 .photo-detail-meta { padding: 0; border: 0; border-top: 1px solid var(--ink); border-radius: 0; }
 .photo-detail-meta > div:last-child { border-bottom: 1px solid var(--hair); }
 
-.project-card .project-card-more,
-.project-card-grid .project-card-more {
-  position: relative;
-  display: grid;
-  flex: 1 1 auto;
-  place-items: center;
-  align-self: stretch;
-  min-height: 64px;
-  margin-top: 14px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: clamp(14px, 1.4vw, 18px);
-}
-.project-card-more svg { position: absolute; inset: 4px 6px; width: calc(100% - 12px); height: calc(100% - 8px); overflow: visible; }
-.project-card-more path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s ease, stroke-width .15s ease; }
+/* more... は常に出し、ホバーで色だけ変える。カードの下端に揃える */
+.project-card-more { position: relative; margin-top: auto; padding-top: 14px; color: var(--ink); font-size: 14px; line-height: 1; transition: color .15s ease; }
 .project-card-link:hover .project-card-more,
-.project-card-link:focus-visible .project-card-more { border: 0; background: none; color: var(--accent); }
-.project-card-link:hover .project-card-more path,
-.project-card-link:focus-visible .project-card-more path { stroke: var(--accent); stroke-width: 2; }
-/* Worksの一覧は文字の下に余白が少ないので、丸が潰れないよう高さを確保 */
-.project-card-grid .project-card-more { min-height: 120px; }
-@media (max-width: 640px) {
-  .project-card .project-card-more { min-height: 40px; margin-top: 8px; font-size: 11px; }
-  .project-card-more svg { inset: 2px 3px; width: calc(100% - 6px); height: calc(100% - 4px); }
-}
+.project-card-link:focus-visible .project-card-more { color: var(--accent); }
+/* 大きさは文字に対する比率。最後の点とカードの枠に触れないよう、文字の中心より少し右に置く */
+.project-card-more .pencil-hover { inset: auto auto .5em 55%; width: 4.8em; height: 2.3em; transform: translate(-50%, 50%); }
+.project-card-more .pencil-hover path { stroke-width: 1.8; }
+@media (max-width: 640px) { .project-card-more { font-size: 12px; } }
+.project-card-body { container-type: inline-size; }
+/* トップのカードは高さが決まっているので、more... が切れないよう題名をカードの幅に合わせる */
+.project-tile .project-card-body h3 { font-size: clamp(13px, 8.6cqi, 26px); }
 
 /* =====================================================================
  * v7: ホバーで鉛筆が写真を丸く囲う / できることは1行ずつ
  * ===================================================================== */
-.photo-frame, .project-card-image { position: relative; }
+.photo-frame { position: relative; }
 .pencil-hover { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .pencil-hover path {
   fill: none;

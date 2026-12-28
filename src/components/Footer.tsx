@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BackToTop from "@/components/BackToTop";
 import SocialLinks from "@/components/SocialLinks";
 
 export default function Footer() {
@@ -12,7 +12,7 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} KYOSUKETAZAWA</span>
-        <Link href="/">ページの先頭へ ↑</Link>
+        <BackToTop />
       </div>
     </footer>
   );

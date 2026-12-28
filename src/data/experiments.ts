@@ -20,7 +20,7 @@ export const experiments: Experiment[] = [
       "5本ごとに太い計曲線を引き、地形図の読みやすさを再現",
       "カーソルとクリックの位置にガウス関数の山を足し合わせている",
     ],
-    tags: ["Canvas 2D", "Noise", "Marching Squares"],
+    tags: ["Canvas 2D"],
     date: "2026.12",
   },
   {
@@ -33,7 +33,7 @@ export const experiments: Experiment[] = [
       "クリック位置から広がるリングの内側だけ点を膨らませて波紋を表現",
       "セルの大きさを変えると、写真から図形への抽象度が変わる",
     ],
-    tags: ["Canvas 2D", "Image Processing", "Interaction"],
+    tags: ["Canvas 2D"],
     date: "2026.12",
   },
   {
@@ -46,7 +46,7 @@ export const experiments: Experiment[] = [
       "マスクは小さな画像として作り、拡大時の補間で縁をやわらかくぼかしている",
       "次の写真が見えている面積が35%を超えると、フェードしながら次の写真に切り替わる",
     ],
-    tags: ["Canvas 2D", "Image Processing", "Pointer Events"],
+    tags: ["Canvas 2D"],
     date: "2026.12",
   },
 ];

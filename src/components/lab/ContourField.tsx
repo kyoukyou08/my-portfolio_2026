@@ -162,12 +162,6 @@ export default function ContourField({ controls = true }: Props) {
       const baseline = pad.top + plotHeight;
       ctx.clearRect(0, 0, width, height);
 
-      ctx.font = `9px ${monoFont}`;
-      ctx.fillStyle = COLORS.muted;
-      ctx.textBaseline = "top";
-      ctx.textAlign = "left";
-      ctx.fillText("SECTION A—B", pad.left, 0);
-
       // 頂上（赤い等高線）の高さ
       const summitY = Math.round(toY((levelCount - 1) / levelCount)) + 0.5;
       ctx.strokeStyle = COLORS.summit;

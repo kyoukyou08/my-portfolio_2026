@@ -10,8 +10,11 @@ export function pencilPath(seed: number, cx: number, cy: number, radius: number)
   return pencilEllipse(seed, cx, cy, radius * 1.03, radius * 0.97);
 }
 
-/** 鉛筆で描いたような楕円（写真を丸く囲うときに使う） */
-export function pencilEllipse(seed: number, cx: number, cy: number, rx: number, ry: number) {
+/**
+ * 鉛筆で描いたような楕円（写真や more... を丸く囲うときに使う）。
+ * spread は描き始めと描き終わりの線の離れ具合。小さい丸では大きくして、線がくっつかないようにする
+ */
+export function pencilEllipse(seed: number, cx: number, cy: number, rx: number, ry: number, spread = 1) {
   const rand = createRandom(seed);
   const start = -Math.PI * 0.6 + (rand() - 0.5) * 0.3;
   const sweep = Math.PI * 2 + 0.45 + rand() * 0.25;
@@ -23,7 +26,7 @@ export function pencilEllipse(seed: number, cx: number, cy: number, rx: number, 
   for (let i = 0; i <= steps; i += 1) {
     const s = i / steps;
     const a = start + sweep * s;
-    const k = (1 + 0.024 * Math.sin(a * 2 + p1) + 0.012 * Math.sin(a * 3 + p2) + lerp(-0.046, 0.054, s) + (rand() - 0.5) * 0.007);
+    const k = (1 + 0.024 * Math.sin(a * 2 + p1) + 0.012 * Math.sin(a * 3 + p2) + lerp(-0.046, 0.054, s) * spread + (rand() - 0.5) * 0.007);
     const ex = rx * k * Math.cos(a);
     const ey = ry * k * Math.sin(a);
     const x = cx + ex * Math.cos(tilt) - ey * Math.sin(tilt);
