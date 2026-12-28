@@ -69,6 +69,24 @@ const labelFor = (photos: Photograph[], labelBy: LabelBy) => {
   return names.length <= 2 ? names.join("・") : `${names.slice(0, 2).join("・")}ほか`;
 };
 
+/** 右の一覧でまとめる単位。国内は都道府県、海外は国 */
+const regionOf = (place: Place) => (place.country === "日本" ? place.label.split(" ")[0] : place.country);
+
+type Region = { key: string; places: Place[]; photos: Photograph[] };
+
+function buildRegions(view: ViewId, photos: Photograph[]): Region[] {
+  const byRegion = new Map<string, Region>();
+  for (const photo of photos) {
+    if (!photo.place || !isInside(view, photo.place.lat, photo.place.lon)) continue;
+    const key = regionOf(photo.place);
+    const region = byRegion.get(key) ?? { key, places: [], photos: [] };
+    if (!region.places.some((place) => place.id === photo.place?.id)) region.places.push(photo.place);
+    region.photos.push(photo);
+    byRegion.set(key, region);
+  }
+  return Array.from(byRegion.values()).sort((a, b) => b.photos.length - a.photos.length);
+}
+
 function buildClusters(view: ViewId, photos: Photograph[], distance: number, labelBy: LabelBy): Cluster[] {
   const byPlace = new Map<string, { place: Place; photos: Photograph[] }>();
   for (const photo of photos) {
@@ -129,6 +147,9 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
   const [camera, setCameraState] = useState<Camera>(() => initialCamera("japan"));
   const [selectedIds, setSelectedIds] = useState<string[] | null>(null);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  const [hoveredRegion, setHoveredRegion] = useState<string | null>(null);
+  /** 一覧から都道府県・国を選んだときの見出し。ピンから選んだときは null */
+  const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [interacted, setInteracted] = useState(false);
   const [wheelHint, setWheelHint] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -213,6 +234,13 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
     [viewId, photos, view.clusterDistance, clusterZoom, view.labelBy],
   );
 
+  const regions = useMemo(() => buildRegions(viewId, photos), [viewId, photos]);
+  const hoveredCluster = clusters.find((cluster) => cluster.key === hoveredKey) ?? null;
+  const isClusterHovered = (cluster: Cluster) =>
+    cluster.key === hoveredKey || Boolean(hoveredRegion && cluster.places.some((place) => regionOf(place) === hoveredRegion));
+  const isRegionHovered = (region: Region) =>
+    region.key === hoveredRegion || Boolean(hoveredCluster?.places.some((place) => regionOf(place) === region.key));
+
   const outsideCount = photos.filter(
     (photo) => photo.place && !isInside(viewId, photo.place.lat, photo.place.lon),
   ).length;
@@ -224,7 +252,7 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
   const selectedPhotos = selectedIds
     ? photos.filter((photo) => photo.place && selectedIds.includes(photo.place.id))
     : [];
-  const focused = clusters.find((cluster) => cluster.key === hoveredKey) ?? null;
+  const focused = hoveredCluster;
 
   const vw = map.width / camera.k;
   const vh = map.height / camera.k;
@@ -250,6 +278,7 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
     setCameraState(reset);
     setSelectedIds(null);
     setHoveredKey(null);
+    setHoveredRegion(null);
   };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -260,10 +289,11 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
     tabRefs.current[nextIndex]?.focus();
   };
 
-  /** ピンを選ぶ。複数の撮影地をまとめたピンなら、分かれる倍率まで寄る */
-  const selectCluster = (cluster: Cluster) => {
+  /** ピン・一覧の地域を選ぶ。複数の撮影地をまとめたものなら、分かれる倍率まで寄る */
+  const selectCluster = (cluster: Pick<Cluster, "places">, title: string | null = null) => {
     if (draggedRef.current) return;
     setSelectedIds(cluster.places.map((place) => place.id));
+    setSelectedRegion(title);
     setInteracted(true);
     if (cluster.places.length < 2 || camera.k >= view.maxZoom) return;
 
@@ -406,7 +436,7 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
     touchAction: camera.k > 1.01 ? "none" : "pan-y",
   } as CSSProperties;
 
-  const panelLabel = labelFor(selectedPhotos, view.labelBy);
+  const panelLabel = selectedRegion ?? labelFor(selectedPhotos, view.labelBy);
 
   return (
     <section className="photo-map" aria-labelledby="photo-map-title">
@@ -476,7 +506,7 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
                 <button
                   key={cluster.key}
                   type="button"
-                  className={`photo-map-marker${isActive ? " is-active" : ""}${cluster.key === hoveredKey ? " is-hovered" : ""}`}
+                  className={`photo-map-marker${isActive ? " is-active" : ""}${isClusterHovered(cluster) ? " is-hovered" : ""}`}
                   style={{
                     left: `${left}%`,
                     top: `${top}%`,
@@ -549,17 +579,17 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
             <>
               <p className="photo-map-mobile-hint">ピンをタップすると写真が表示されます</p>
               <ol className="photo-map-list">
-                {clusters.map((cluster) => (
-                  <li key={cluster.key}>
+                {regions.map((region) => (
+                  <li key={region.key}>
                     <button
                       type="button"
-                      className={cluster.key === hoveredKey ? "is-hovered" : undefined}
-                      onClick={() => selectCluster(cluster)}
-                      onMouseEnter={() => setHoveredKey(cluster.key)}
-                      onMouseLeave={() => setHoveredKey(null)}
+                      className={isRegionHovered(region) ? "is-hovered" : undefined}
+                      onClick={() => selectCluster(region, region.key)}
+                      onMouseEnter={() => setHoveredRegion(region.key)}
+                      onMouseLeave={() => setHoveredRegion(null)}
                     >
-                      <span className="photo-map-list-name">{cluster.label}</span>
-                      <span className="photo-map-list-count">{cluster.photos.length}枚</span>
+                      <span className="photo-map-list-name">{region.key}</span>
+                      <span className="photo-map-list-count">{region.photos.length}枚</span>
                     </button>
                   </li>
                 ))}
