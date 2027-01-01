@@ -8,11 +8,11 @@
 
 | 領域 | 技術 |
 | --- | --- |
-| UI | Next.js 15 App Router、React 19、TypeScript 5 |
-| Styling | Tailwind CSS 3、CSS、PostCSS、Autoprefixer |
-| Hosting | GitHub Pages（静的書き出し） |
+| UI | Next.js 、React 、TypeScript |
+| Styling | Tailwind CSS 、PostCSS、Autoprefixer |
+| Hosting | GitHub Pages |
 | CI/CD | GitHub Actions |
-| 通知 | Slack Incoming Webhook（任意） |
+| 通知 | Slack |
 
 ## アーキテクチャとデプロイ
 
