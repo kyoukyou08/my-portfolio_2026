@@ -1,6 +1,6 @@
 # Portfolio
 
-エンジニア／フォトグラファーとしての制作物とプロフィールをまとめたポートフォリオです。
+ポートフォリオです。
 
 **公開サイト:** https://kyoukyou08.github.io/my-portfolio_2026/
 
@@ -13,7 +13,6 @@
 | 開発・ビルド環境 | Node.js |
 | Hosting | GitHub Pages |
 | CI/CD | GitHub Actions |
-| 通知 | Slack |
 
 ## アーキテクチャ
 
