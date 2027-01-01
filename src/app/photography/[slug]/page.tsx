@@ -35,13 +35,10 @@ export default async function PhotographDetailPage({ params }: PageProps) {
         </figure>
 
         <div className="photo-detail-content">
-          <section className="photo-detail-comment">
-            <p>{photo.comment || "コメントはまだ登録されていません。"}</p>
-          </section>
           <dl className="photo-detail-meta">
             <div>
               <dt>撮影地</dt>
-              <dd>{photo.location || "未登録"}</dd>
+              <dd>{photo.location || "ー"}</dd>
             </div>
             {photo.place && (
               <div>
@@ -54,7 +51,7 @@ export default async function PhotographDetailPage({ params }: PageProps) {
             )}
             <div>
               <dt>機材</dt>
-              <dd>{photo.equipment.length > 0 ? photo.equipment.join(" / ") : "未登録"}</dd>
+              <dd>{photo.equipment.length > 0 ? photo.equipment.join(" / ") : "ー"}</dd>
             </div>
             {photo.settings && (
               <div>

@@ -88,7 +88,7 @@ export default function GearPage() {
   return (
     <article className="story-page section-wrap">
       <Link className="story-back" href="/works/">
-        <span aria-hidden="true">←</span> Works 一覧へ戻る
+        <span aria-hidden="true">←</span> Works(article) 一覧へ戻る
       </Link>
 
       <header className="story-heading">
@@ -119,7 +119,7 @@ export default function GearPage() {
 
         <div className="story-footer">
           <Link className="story-more" href="/photography/">写真を見る</Link>
-          <Link className="story-more" href="/works/">Works 一覧へ戻る</Link>
+          <Link className="story-more" href="/works/">Works(article) 一覧へ戻る</Link>
         </div>
       </div>
     </article>

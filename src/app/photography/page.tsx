@@ -6,10 +6,7 @@ import PhotoMap from "@/components/PhotoMap";
 export default function PhotographyPage() {
   return (
     <div className="page-shell section-wrap photography-page">
-      <SectionHeading
-        title="Photography"
-        description="動物、山、風景、スナップ"
-      />
+      <SectionHeading title="Photography" />
       <PhotoMap photos={photographs} />
       <div className="gallery-intro">
         <p>写真一覧</p>

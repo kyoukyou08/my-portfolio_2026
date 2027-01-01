@@ -24,7 +24,6 @@ export type Photograph = {
   settings?: string;
   year: string;
   equipment: string[];
-  comment: string;
   alt: string;
   orientation: "portrait" | "landscape";
   /** public/ 内の画像パス（長辺 1620px。詳細ページと Lab で使う） */
@@ -166,9 +165,9 @@ const photoAssets = [
   ["facade-balconies.jpg", "バルコニーの連なる建物"],
 ] as const;
 
-type PhotographDetails = Partial<Pick<Photograph, "location" | "year" | "equipment" | "comment">>;
+type PhotographDetails = Partial<Pick<Photograph, "location" | "year" | "equipment">>;
 
-/** 写真ごとにコメントや撮影地の表記を手で上書きしたいときに使う（キーは元のファイル名） */
+/** 写真ごとに撮影地や機材の表記を手で上書きしたいときに使う（キーは元のファイル名） */
 const photographDetails: Record<string, PhotographDetails> = {};
 
 const exifByFile: Record<string, PhotoExif> = photoExif;
@@ -204,8 +203,7 @@ export const photographs: Photograph[] = photoAssets.map(([file, alt]) => {
     takenAt: exif.takenAt,
     settings: formatSettings(exif),
     year: details.year ?? exif.takenAt?.slice(0, 4) ?? "",
-    equipment: details.equipment ?? (exifEquipment.length > 0 ? exifEquipment : ["Nikon"]),
-    comment: details.comment ?? "",
+    equipment: details.equipment ?? exifEquipment,
     alt,
     orientation: height > width ? "portrait" : "landscape",
     src: withBasePath(`/images/photography/${webp}`),

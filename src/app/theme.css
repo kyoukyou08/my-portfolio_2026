@@ -69,7 +69,6 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 /* ---------- ページ見出し ---------- */
 .page-shell { padding-top: clamp(48px, 6vw, 88px); }
 .section-heading h1 { margin: 12px 0 16px; font-size: clamp(44px, 7vw, 96px); font-weight: 400; letter-spacing: -.03em; line-height: 1; }
-.section-description { margin: 0; color: var(--muted); font-size: 14px; }
 .subsection { padding-top: clamp(56px, 7vw, 96px); }
 .subsection-title { margin: 0 0 20px; font-size: clamp(24px, 3vw, 36px); font-weight: 400; letter-spacing: -.02em; }
 .tag-list span { padding: 4px 8px; border: 1px solid var(--ink); border-radius: var(--r); color: var(--ink); font-family: var(--mono); font-size: 10px; letter-spacing: 0; }
@@ -162,7 +161,6 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 .photo-detail-meta > div { border-bottom: 1px solid var(--hair); }
 .photo-detail-meta dt { font-family: var(--mono); font-size: 10px; }
 .photo-detail-meta dd { font-size: 13px; }
-.photo-detail-comment p { color: var(--muted); font-size: 13px; }
 
 /* ---------- About ---------- */
 .about-copy > p:not(.eyebrow) { color: var(--ink); font-size: 14px; }

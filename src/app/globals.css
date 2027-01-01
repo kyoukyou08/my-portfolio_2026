@@ -47,7 +47,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .page-shell { padding-bottom: clamp(90px, 12vw, 160px); }
 .about-page .section-heading { padding-bottom: 0; border-bottom: 0; }
 .about-page .section-heading h1 { margin-bottom: 0; font-size: clamp(26px, 7.5vw, 88px); }
-.section-description { max-width: 620px; line-height: 2; }
 .about-layout { padding-top: 56px; }
 .about-page .about-layout { padding-top: 24px; }
 .about-copy { max-width: 900px; }
@@ -60,11 +59,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .works-page.page-shell { padding-top: clamp(44px, 6vw, 88px); }
 .works-page .section-heading { padding-bottom: 32px; }
 .works-page .section-heading h1 { margin: 12px 0; font-size: clamp(42px, 6.5vw, 88px); }
-.works-page .section-description { margin: 0; font-size: 13px; }
 .works-page .first-subsection { padding-top: 32px; }
-.works-page .first-subsection .subsection-title { margin: 0 0 18px; font-size: clamp(26px, 3vw, 40px); }
 .works-page .subsection:not(.first-subsection) { padding-top: clamp(48px, 6vw, 76px); }
-.works-page .subsection:not(.first-subsection) .subsection-title { margin: 0 0 24px; font-size: clamp(26px, 3.4vw, 40px); }
 .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 28px; border-bottom: 1px solid var(--line); }
 .timeline-item > span { color: var(--muted); }
 .timeline-item h3 { margin: 0 0 8px; }
@@ -134,7 +130,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .site-header { border-bottom-color: #e7e7e7; }
-.wordmark span { color: var(--accent); }
 .tag-list span { border-color: #ddd; }
 .photo-rail { position: static; left: auto; overflow: visible; transform: none; }
 .home-feed { padding-bottom: 100px; }
@@ -235,7 +230,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .photo-detail-image.photo-landscape { aspect-ratio: 3 / 2; }
 .photo-detail-image img { object-fit: contain; }
 .photo-detail-content { padding-top: 12px; }
-.photo-detail-meta { margin: 34px 0 0; }
+.photo-detail-meta { margin: 0; }
 .photo-detail-meta > div {
   display: grid;
   grid-template-columns: 90px minmax(0, 1fr);
@@ -244,8 +239,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .photo-detail-meta dt { color: var(--muted); }
 .photo-detail-meta dd { margin: 0; line-height: 1.7; overflow-wrap: anywhere; }
-.photo-detail-comment { padding: 0 0 24px; }
-.photo-detail-comment p { margin: 0; line-height: 1.9; white-space: pre-wrap; }
 @media (max-width: 760px) {
   .photo-detail-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .photo-detail-image { width: min(100%, 620px); margin-inline: auto; }
@@ -254,7 +247,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 640px) {
   .photo-detail { padding-top: 30px; }
   .photo-detail-layout { padding-top: 22px; }
-  .photo-detail-meta { margin-top: 26px; }
   .photo-detail-meta > div { grid-template-columns: 74px minmax(0, 1fr); }
 }
 
@@ -309,7 +301,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .photo-map-zoom svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .photo-map-hint { position: absolute; left: 50%; top: 50%; z-index: 3; margin: 0; padding: 10px 16px; background: rgba(23,23,23,.82); color: #f5f4f0; font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); transition: opacity .25s; }
 .photo-map-hint.is-visible { opacity: 1; }
-.photo-map-mobile-hint { display: none; }
 .photo-map-grid line { stroke-width: 1; stroke-dasharray: 2 6; vector-effect: non-scaling-stroke; }
 .photo-map-land, .photo-map-home { fill: none; stroke-linecap: round; }
 .photo-map-land { stroke: #d6d3cb; }
@@ -369,7 +360,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 640px) {
   .photo-map-heading { flex-direction: column; align-items: flex-start; }
   .photo-map-list { display: none; }
-  .photo-map-mobile-hint { display: block; margin: 0 0 12px; color: var(--muted); font-size: 11px; }
   .photo-map-panel-meta { margin-bottom: 6px; }
   .photo-map-zoom button { width: 40px; height: 40px; }
   .photo-map-marker-label { font-size: 10px; }

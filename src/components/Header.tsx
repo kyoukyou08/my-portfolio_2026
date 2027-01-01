@@ -6,7 +6,7 @@ import PencilMark from "@/components/PencilMark";
 
 const navigation = [
   { href: "/about", label: "About" },
-  { href: "/works", label: "Works" },
+  { href: "/works", label: "Works(article)" },
   { href: "/photography", label: "Photography" },
   { href: "/lab", label: "Lab" },
 ];
@@ -32,7 +32,8 @@ export default function Header() {
           aria-label="ホーム"
           aria-current={normalizedPath === "/" ? "page" : undefined}
         >
-          Kyosuke Tazawa
+          {/* トップ以外では、Tazawa を a でくくった数式にする（a が3回出てくるため） */}
+          {normalizedPath === "/" ? "Kyosuke Tazawa" : "KYOSUKE a(T+z+w)"}
         </Link>
         <nav className="desktop-nav" aria-label="メインナビゲーション">
           {navigation.map((item) => {

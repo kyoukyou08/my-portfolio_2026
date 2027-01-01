@@ -11,7 +11,7 @@ export default function PortfolioProjectPage() {
   return (
     <article className="story-page section-wrap">
       <Link className="story-back" href="/works/">
-        <span aria-hidden="true">←</span> Works 一覧へ戻る
+        <span aria-hidden="true">←</span> Works(article) 一覧へ戻る
       </Link>
 
       <header className="story-heading">
@@ -72,7 +72,7 @@ export default function PortfolioProjectPage() {
           <p className="story-chapter">写真ページを作って</p>
           <h2>一枚ずつ、背景も伝えられるように。</h2>
           <p>
-            写真を選んで終わりにせず、撮影地や機材、撮影時のコメントも見られる詳細ページを用意しました。
+            写真を選んで終わりにせず、撮影地や機材、撮影時の設定も見られる詳細ページを用意しました。
             作品ごとの情報をデータとして管理しているので、写真が増えても同じ形でページを追加できます。
           </p>
           <p>
@@ -99,7 +99,7 @@ export default function PortfolioProjectPage() {
           >
             ソースコードを見る <span aria-hidden="true">↗</span>
           </a>
-          <Link className="story-more" href="/works/">Works 一覧へ戻る</Link>
+          <Link className="story-more" href="/works/">Works(article) 一覧へ戻る</Link>
         </div>
       </div>
     </article>

@@ -577,7 +577,6 @@ export default function PhotoMap({ photos }: { photos: Photograph[] }) {
             </>
           ) : (
             <>
-              <p className="photo-map-mobile-hint">ピンをタップすると写真が表示されます</p>
               <ol className="photo-map-list">
                 {regions.map((region) => (
                   <li key={region.key}>

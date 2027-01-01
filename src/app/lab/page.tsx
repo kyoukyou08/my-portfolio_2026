@@ -8,10 +8,7 @@ export const metadata: Metadata = { title: "Lab" };
 export default function LabPage() {
   return (
     <div className="page-shell section-wrap lab-page">
-      <SectionHeading
-        title="Lab"
-        description="動かして、遊べる小さな作品を置いています。"
-      />
+      <SectionHeading title="Lab" />
       <ol className="lab-list">
         {experiments.map((experiment, index) => (
           <li key={experiment.slug}>
