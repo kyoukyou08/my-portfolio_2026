@@ -4,4 +4,4 @@
 - `portfolio-cover.png`: ポートフォリオ制作記録のカバー画像
 - `no-image.png`: 画像のないプロジェクトの代替画像
 
-写真の差し替え方法はプロジェクト直下の README.md を参照してください。
+写真の追加方法は、`src/data/photographs.ts` の写真一覧の上にあるコメントを参照してください。

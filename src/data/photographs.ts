@@ -33,7 +33,11 @@ export type Photograph = {
 };
 
 // 掲載する写真の一覧（[元のファイル名, 説明文]）。写真一覧では毎回シャッフルして表示する。
-// 追加の手順は README.md の「写真を追加する」を参照
+// 追加の手順:
+// 1. npm run photos:import -- <元JPG> で WebP を作る
+// 2. npm run photos:exif -- <元JPGのフォルダ> で撮影日・機材を更新する
+// 3. 下の一覧に [元のファイル名, 説明文] を足す
+// 4. マップに出す場合は、photoPlaces.ts の photoPlaceIds に撮影地を紐づける
 const photoAssets = [
   ["DA55ABE0-B0F2-443E-B6FB-9857448378BB.jpg", "岩場に立つライチョウ"],
   ["DSC_4676.jpg", "光と影が広がる石畳"],
