@@ -319,6 +319,17 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 .wordmark { display: inline-flex; align-items: baseline; gap: 10px; padding: 0; border: 0; font-size: 19px; font-weight: 500; }
 .wordmark small { color: var(--accent); font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .04em; }
 .wordmark:hover { background: none; color: var(--ink); }
+/* ロゴの切り替え（動きは Wordmark.tsx）。隠れている文字は幅を取らないよう absolute にする */
+.logo { position: relative; display: inline-block; white-space: nowrap; }
+.logo-family { margin-left: .28em; }
+.logo-letter, .logo-token { position: relative; display: inline-block; }
+.logo-token[data-hidden] { position: absolute; opacity: 0; }
+.logo-lower, .logo-upper { display: inline-block; transition: opacity .28s ease, transform .36s cubic-bezier(.3, 0, .2, 1); transition-delay: calc(var(--i) * 35ms); }
+.logo-upper, .logo[data-factored="true"] .logo-lower:not(:only-child) { position: absolute; top: 0; left: 0; opacity: 0; }
+.logo-upper { transform: translateY(.6em); }
+.logo[data-factored="true"] .logo-upper { position: static; opacity: 1; transform: none; }
+.logo[data-factored="true"] .logo-lower:not(:only-child) { transform: translateY(-.6em); }
+@media (prefers-reduced-motion: reduce) { .logo-lower, .logo-upper { transition: none; } }
 .desktop-nav { gap: 6px; }
 .desktop-nav a { position: relative; padding: 8px 12px; border: 0; background: none; }
 .desktop-nav a:hover { background: none; color: var(--accent); }

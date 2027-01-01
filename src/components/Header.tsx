@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import PencilMark from "@/components/PencilMark";
+import Wordmark from "@/components/Wordmark";
 
 const navigation = [
   { href: "/about", label: "About" },
@@ -32,8 +33,7 @@ export default function Header() {
           aria-label="ホーム"
           aria-current={normalizedPath === "/" ? "page" : undefined}
         >
-          {/* トップ以外では、Tazawa を a でくくった数式にする（a が3回出てくるため） */}
-          {normalizedPath === "/" ? "Kyosuke Tazawa" : "KYOSUKE a(T+z+w)"}
+          <Wordmark factored={normalizedPath !== "/"} />
         </Link>
         <nav className="desktop-nav" aria-label="メインナビゲーション">
           {navigation.map((item) => {
