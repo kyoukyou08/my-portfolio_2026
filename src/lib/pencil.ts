@@ -11,7 +11,7 @@ export function pencilPath(seed: number, cx: number, cy: number, radius: number)
 }
 
 /**
- * 鉛筆で描いたような楕円（写真や more... を丸く囲うときに使う）。
+ * 鉛筆で描いたような楕円（写真や制作物のカードを丸く囲うときに使う）。
  * spread は描き始めと描き終わりの線の離れ具合。小さい丸では大きくして、線がくっつかないようにする。
  * steps は線を何分割で描くか。一覧のように何十個も並べるときは減らして、HTML を軽くする
  */

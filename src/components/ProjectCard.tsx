@@ -15,7 +15,7 @@ type Props = {
 /** Aboutの「できること」に載せている技術だけを、使用技術として出す */
 const skillNames = skillGroups.flatMap((group) => group.items.map((item) => item.toLowerCase()));
 
-/** 制作/記事カード: 画像・タイトル・年月・カテゴリ・使用技術・more... */
+/** 制作/記事カード: 画像・タイトル・年月・カテゴリ・使用技術 */
 export default function ProjectCard({ project, index, variant = "card" }: Props) {
   const techs = project.stack.filter((item) => skillNames.includes(item.toLowerCase()));
   const date = project.date.replace("-", ".");
@@ -36,15 +36,6 @@ export default function ProjectCard({ project, index, variant = "card" }: Props)
             {techs.map((item) => <li key={item}>{item}</li>)}
           </ul>
         )}
-        {project.href && (
-          <span className="project-card-more" aria-hidden="true">
-            more...
-            {/* マウスを乗せると、写真と同じ鉛筆の線で文字を丸く囲う */}
-            <svg className="pencil-hover" viewBox="0 0 94 46">
-              <path d={pencilEllipse(index * 7 + 5, 47, 23, 41, 18, 2.4)} pathLength={1} />
-            </svg>
-          </span>
-        )}
       </div>
     </article>
   );
@@ -52,6 +43,10 @@ export default function ProjectCard({ project, index, variant = "card" }: Props)
   return project.href ? (
     <Link className="project-card-link" href={project.href} aria-label={`${project.name}を見る`}>
       {card}
+      {/* マウスを乗せると、写真と同じ鉛筆の線でカード全体を囲う。はみ出した線が切れないよう、カードの外に置く */}
+      <svg className="pencil-hover" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d={pencilEllipse(index * 7 + 5, 50, 70, 53, 74)} pathLength={1} />
+      </svg>
     </Link>
   ) : card;
 }

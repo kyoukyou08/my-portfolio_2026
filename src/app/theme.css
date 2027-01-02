@@ -100,7 +100,7 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font); le
 .home-work-grid .project-tile {
   aspect-ratio: auto;
 }
-.home-work-grid .project-card-link:hover .project-tile { border-color: var(--accent); transform: none; box-shadow: none; }
+.home-work-grid .project-card-link:hover .project-tile { transform: none; box-shadow: none; }
 
 /* Engineering 一覧の制作物カード */
 .project-card-grid { gap: 16px; }
@@ -404,7 +404,7 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 }
 .project-card-link:hover .project-card,
 .home-work-grid .project-card-link:hover .project-card,
-.project-card-grid .project-card-link:hover .project-card { border-color: var(--accent); box-shadow: none; transform: none; }
+.project-card-grid .project-card-link:hover .project-card { box-shadow: none; transform: none; }
 /* トップでは縦位置の写真と同じ縦横比 */
 .home-work-grid .project-card.project-tile { height: auto; aspect-ratio: 1 / 1.41421356; }
 .project-card-image { position: relative; flex: none; aspect-ratio: 3 / 2; overflow: hidden; background: #ececea; }
@@ -437,23 +437,15 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 .home-hero-hint { padding: 2px 6px; background: var(--paper); }
 
 /* =====================================================================
- * v6: 写真詳細は枠線なし / more… は文字だけで常に表示
+ * v6: 写真詳細は枠線なし
  * ===================================================================== */
 .photo-detail-image { border: 0; border-radius: 0; background: none; }
 .photo-detail-image img { padding: 0; }
 .photo-detail-meta { padding: 0; border: 0; border-top: 1px solid var(--ink); border-radius: 0; }
 .photo-detail-meta > div:last-child { border-bottom: 1px solid var(--hair); }
 
-/* more... は常に出し、ホバーで色だけ変える。カードの下端に揃える */
-.project-card-more { position: relative; margin-top: auto; padding-top: 14px; color: var(--ink); font-size: 14px; line-height: 1; transition: color .15s ease; }
-.project-card-link:hover .project-card-more,
-.project-card-link:focus-visible .project-card-more { color: var(--accent); }
-/* 大きさは文字に対する比率。最後の点とカードの枠に触れないよう、文字の中心より少し右に置く */
-.project-card-more .pencil-hover { inset: auto auto .5em 55%; width: 4.8em; height: 2.3em; transform: translate(-50%, 50%); }
-.project-card-more .pencil-hover path { stroke-width: 1.8; }
-@media (max-width: 640px) { .project-card-more { font-size: 12px; } }
 .project-card-body { container-type: inline-size; }
-/* トップのカードは高さが決まっているので、more... が切れないよう題名をカードの幅に合わせる */
+/* トップのカードは高さが決まっているので、中身が切れないよう題名をカードの幅に合わせる */
 .project-tile .project-card-body h3 { font-size: clamp(13px, 8.6cqi, 26px); }
 
 /* =====================================================================
@@ -475,6 +467,9 @@ body { background-color: var(--paper); background-image: radial-gradient(rgba(17
 .photo-card-link:focus-visible .pencil-hover path,
 .project-card-link:hover .pencil-hover path,
 .project-card-link:focus-visible .pencil-hover path { stroke-dashoffset: 0; transition: stroke-dashoffset .75s cubic-bezier(.45, 0, .2, 1); }
+/* 制作物のカードは、線がカード全体を囲って少しはみ出す。二重に見えないよう、枠の色は変えない */
+.project-card-link { position: relative; }
+.project-card-link > .pencil-hover path { stroke-width: .9; }
 /* 丸が主役になるよう、写真を薄くする動きはやめる */
 .photo-card:hover .photo-frame img { opacity: 1; }
 @media (hover: none) { .pencil-hover { display: none; } }
